@@ -230,6 +230,13 @@ td:nth-child(3) a { white-space: nowrap; }
 .steps li:last-child b { background: var(--ink); }
 .steps li + li { position: relative; padding-left: .9rem; }
 .steps li + li::before { content: ""; position: absolute; left: 0; top: 50%; width: .5rem; height: 2px; background: var(--line); }
+.kpi { display: grid; gap: .6rem; }
+.kpi .r { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .45rem; font-size: .85rem; }
+.kpi .r i { font-style: normal; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .3rem .6rem; }
+.kpi .r i.hot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.kpi .r i.soft { background: var(--accent-soft); border-color: transparent; color: var(--accent-deep); font-weight: 700; }
+.kpi .op { color: var(--muted); font-weight: 700; }
+.kpi .r small { flex-basis: 100%; color: var(--muted); font-size: .78rem; padding-left: .2rem; }
 .matrix { display: grid; grid-template-columns: minmax(7rem, 1.2fr) 1fr 1fr; gap: 4px; font-size: .85rem; }
 .matrix .mh { font-weight: 700; color: var(--muted); font-size: .78rem; padding: .3rem .4rem; }
 .matrix .mk { font-weight: 700; color: var(--ink); padding: .55rem .4rem; }
@@ -322,7 +329,7 @@ mark.todo { background: #FFE7A3; color: #5A4300; padding: 0 .3em; border-radius:
           <button type="button" data-seg="browse">그냥 구경</button>
           <p class="seg-note" aria-live="polite"></p>
         </div>
-        <div class="now"><b>요약</b><ul><li>KAIST MBA 마지막 학기, 2027.2 졸업 예정</li><li>2026 상반기 카네기멜론 방문학자, AI Intensive Program 수료</li><li>야놀자 CRM마케팅파트 리더, Braze 도입 전담 (2020.10~2026.1)</li><li>AI 프로젝트 4건: LLM 서비스 PM, 업무 자동화, 멀티 에이전트 설계, 앱 개발 · <a href="#aiproj">바로 가기 ↓</a></li></ul></div>
+        <div class="now"><b>요약</b><ul><li>KAIST MBA 마지막 학기, 2027.2 졸업 예정</li><li>2026 상반기 카네기멜론 방문학자, AI Intensive Program 수료</li><li>야놀자 CRM마케팅파트 2020.10~2026.1 (2022년부터 파트리더). 팀 KPI인 거래액을 고객 지표로 나눠 관리, Braze 도입 전담 · <a href="#pkpi">바로 가기 ↓</a></li><li>AI·데이터 프로젝트 5건: LLM 서비스 PM, 추천 모델·AI 질의용 데이터 마트, 업무 자동화, 멀티 에이전트 설계, 앱 개발 · <a href="#aiproj">바로 가기 ↓</a></li></ul></div>
         <p class="links">
           <a class="btn pri" href="mailto:yeongkyun.kr@gmail.com">이메일 보내기</a>
           <a class="btn" href="https://linkedin.com/in/yeong-kyun-kim" target="_blank" rel="noopener noreferrer">LinkedIn <span class="ext" aria-hidden="true">↗</span></a>
@@ -350,10 +357,10 @@ mark.todo { background: #FFE7A3; color: #5A4300; padding: 0 .3em; border-radius:
     <section class="sec" id="ax">
       <div class="sec-h"><h2>AI로 일하는 방식을 바꾼 일</h2><p>팀 운영에 정착시킨 것과 직접 만든 것</p></div>
       <div class="ax">
-        <a class="card" href="#p10d"><small>LLM 서비스 · PM</small><h3>돌봄 결정 지원 AI 서비스</h3><p>보호자 조사부터 LLM이 확인된 할 일 카드 안에서만 고르는 프로토타입, 통합 스펙까지. 진행 중</p></a>
+        <a class="card" href="#p10d"><small>LLM 서비스 · PM</small><h3>돌봄 결정 지원 AI 서비스</h3><p>보호자 조사, LLM이 확인된 할 일 카드 안에서만 고르는 프로토타입, 통합 스펙 초안. 진행 중</p></a>
         <a class="card" href="#p10e"><small>업무 자동화</small><h3>제안서·강의안 초안 자동화</h3><p>문의 메일에서 Slack 댓글 지시, Claude 초안, 피드백까지 이어지는 구조를 구현. 현재도 사용 중</p></a>
-        <a class="card" href="#p09"><small>팀 도구</small><h3>팀 ChatGPT 도입, GPTs 3종 정착</h3><p>SQL·카피·리포트 GPTs 구축. 유의한 A/B 문구를 카피 GPT 작성 예시로 축적</p></a>
-        <a class="card" href="#p08"><small>모델 결과를 캠페인에</small><h3>NLP 감정 점수 케어, GPT 생성 메일</h3><p>데이터팀 NLP 감정 점수로 후기 고객 4그룹 케어, GPT 생성 해외 코스 메일</p></a>
+        <a class="card" href="#p09"><small>팀 도구</small><h3>팀 ChatGPT 도입, GPTs 3종 정착</h3><p>SQL·카피·리포트 GPTs 구축. A/B 테스트에서 유의한 차이를 보인 문구를 카피 GPT 작성 예시로 축적</p></a>
+        <a class="card" href="#p08"><small>모델 결과를 캠페인에</small><h3>감정 점수 기반 고객 케어, GPT 생성 메일</h3><p>데이터팀의 NLP 감정 점수로 후기 고객을 4그룹으로 나눠 케어, GPT로 만든 해외 여행 코스 메일</p></a>
         <a class="card" href="#p10b"><small>에이전트 설계 · TPM</small><h3>창고 WMS 에이전트 10개 설계</h3><p>항공 부품 창고 WMS의 에이전트 역할·프롬프트·사람 개입 지점 설계, 화면 구현과 시연까지 개발 전반 관여</p></a>
         <a class="card" href="#p10a"><small>직접 개발</small><h3>Claude Code로 앱·서버 개발</h3><p>UsTwo 리액션 로직·정원·리캡, FastAPI 서버, React Native 앱을 직접 만들고 배포</p></a>
       </div>
@@ -377,7 +384,7 @@ wms-platform/
     </section>
 
     <section class="sec" id="aiproj">
-      <div class="sec-h"><h2>AI · 에이전트 프로젝트</h2><p>KAIST MBA·카네기멜론 교육 과정과 개인 프로젝트</p></div>
+      <div class="sec-h"><h2>AI · 데이터 프로젝트</h2><p>KAIST MBA·카네기멜론 교육 과정과 개인 프로젝트</p></div>
       <div class="aiproj">
 
         <article id="p10d">
@@ -404,10 +411,40 @@ wms-platform/
               <tbody>
                 <tr><td>조사</td><td>인터뷰 가이드 작성, 인터뷰 집계, 보호자 오픈채팅 대화 분석</td></tr>
                 <tr><td>LLM 사용 범위</td><td>LLM은 확인한 카드 안에서만 선택, 응답 실패 시 규칙 기반 목록으로 대체. 위급도 판단은 LLM에 맡기지 않고 응급 신호 규칙으로 분리</td></tr>
-                <tr><td>검증</td><td>인터뷰 사례 5건을 비식별화한 입력으로 점검. 맞는 카드 10장 중 LLM을 켠 경우 10장, 끈 경우 8장 포함</td></tr>
+                <tr><td>검증</td><td>인터뷰 사례 5건을 비식별화한 입력으로 점검. 정답 카드 10장 중 LLM을 켰을 때 10장, 껐을 때 8장 포함</td></tr>
                 <tr><td>통합 기획</td><td>팀원 네 명의 프로토타입을 한 제품으로 합치는 기획안과 통합 스펙 초안</td></tr>
               </tbody></table></div>
             <p class="cap">개발 방식: Claude Code, Claude API. 2026년 12월 Demo Day 예정</p>
+          </div>
+        </article>
+
+        <article id="p10f">
+          <figure class="vis">
+            <div class="ba"><span class="ba-k">추천</span><div class="chain"><i>공개 평점 데이터</i><i>정제 SQL</i><i>추천 방식 6종 비교</i><i class="hot">고객별 추천 결과</i></div></div>
+            <div class="ba"><span class="ba-k">마트</span><div class="chain"><i>추천·고객 테이블</i><i class="hot">AI 질의용 마트 3개 + 설명 층</i><i>자연어 질문</i><i>SQL 답</i></div></div>
+            <figcaption>추천 방식을 비교하고, 분석가가 아닌 사람도 그 결과를 AI에게 물어볼 수 있도록 마트를 설계 (개념도)</figcaption>
+          </figure>
+          <div>
+            <h3>뷰티 추천 모델 비교와 AI 질의용 데이터 마트 설계</h3>
+            <p class="sub">KAIST MBA 〈데이터베이스 관리와 빅데이터 분석〉 텀 프로젝트 · 2인 팀 · 2026 가을 (12월 발표 예정) · 데이터·모델 담당</p>
+            <ul class="bullets">
+              <li>과제: 미국에 진출한 한국 뷰티 리테일러를 가정하고, 고객별 추천 방식과 이를 운영할 데이터 구조 설계 (사례 기업은 가정, 실제 고객사 아님)</li>
+              <li>데이터: 아마존 공개 리뷰 데이터(Beauty)를 상품·고객·평점 단위로 줄여 BigQuery에 적재</li>
+              <li>비교한 추천 방식: 베스트셀러, 사용자 기반, 아이템 기반, 키워드, 하이브리드, 신상품용 문장 임베딩</li>
+              <li>평가 방식: 고객마다 가장 최근 평가 1건을 가리고, 추천 상위 10개에 그 상품이 들어갔는지로 적중률 비교 (공개 데이터 기반 오프라인 평가)</li>
+            </ul>
+            <div class="tablewrap"><table class="spec">
+              <thead><tr><th scope="col">본인 담당</th><th scope="col">내용</th></tr></thead>
+              <tbody>
+                <tr><td>데이터 준비</td><td>BigQuery 프로젝트 준비, Claude를 활용해 정제 SQL 작성</td></tr>
+                <tr><td>추천 모델</td><td>단계별 모델 실행과 최종 수치 확정, 신상품 추천에 문장 임베딩 모델 적용</td></tr>
+                <tr><td>결과</td><td>아이템 기반 적중률 베스트셀러 대비 +56%. 하이브리드는 적중률을 비슷하게 유지하면서 추천되는 상품 수 +46%. 가격을 반영하면 기대 매출 +8%(추정치)</td></tr>
+                <tr><td>데이터 구조</td><td>실제 데이터·모델 결과·운영 설계 3층으로 나눈 ERD와 DDL</td></tr>
+                <tr><td>AI 질의용 마트</td><td>마트 3개(고객, 고객별 추천, 추천 방식 평가). 규칙: 조인 없이 한 마트로 답, 코드값 옆에 라벨, 업무 용어 컬럼명, 지표는 한 곳에서 계산. 컬럼 설명·지표 정의·질문-SQL 예시를 설명 층으로 둠</td></tr>
+                <tr><td>검증</td><td>CRM 담당자가 물을 법한 질문 20개를 두 조건으로 Claude에 두 번씩 묻고, 돌려받은 SQL의 결과를 정답과 비교. 마트·설명 층을 준 경우의 정답 문항이 원본 테이블 스키마만 준 경우의 3배 이상. 원본 조건에서는 없는 코드값을 추측하거나 업무 정의를 몰라 틀림</td></tr>
+                <tr><td>검증 한계</td><td>로컬 DuckDB 재현 환경에서 실행. 문항을 본인이 만들었고, 마트에 정의된 용어를 묻는 문항이 있어 마트 조건에 유리. 표본은 20문항 × 2회</td></tr>
+              </tbody></table></div>
+            <p class="cap">팀원 담당: 전략 캔버스, 비고객 분석, 프로토타입 화면 · 도구: BigQuery, SQL, Claude</p>
           </div>
         </article>
 
@@ -457,7 +494,7 @@ wms-platform/
                 <tr><td>데이터셋 (팀 공동)</td><td>텍스트·음성 감정 데이터 리서치·수집, 정확도 향상 방안 검토</td></tr>
                 <tr><td>리액션 로직</td><td>두 화자의 감정 조합을 캐릭터 상호작용 9종으로 매핑</td></tr>
                 <tr><td>감정 정원</td><td>긍정 통화가 쌓일수록 5단계로 자라는 정원, 최근 비율·경과일에 따른 무드 4종</td></tr>
-                <tr><td>리캡 생성</td><td>통화 요약 카드를 Claude LLM으로 생성</td></tr>
+                <tr><td>리캡 생성</td><td>통화 요약 카드를 Claude로 생성</td></tr>
                 <tr><td>서버</td><td>FastAPI, API 6종, SQLite</td></tr>
                 <tr><td>앱</td><td>React Native(Expo), expo-router, SVG 캐릭터</td></tr>
                 <tr><td>배포·테스트</td><td>HuggingFace Spaces(Docker), 테스트 144개</td></tr>
@@ -479,7 +516,7 @@ wms-platform/
               <li>항공 부품 창고의 4개 공정(입고 → 품질검사 → 적치 → 출고)을 AI 에이전트가 잇는 창고관리 시스템. 문서 대조, 적치 위치 추천, 검사 보조, 긴급 출고 우선순위를 에이전트가 처리하고 판단이 필요한 건은 담당자에게 넘김</li>
               <li>설계 규모: 4개 도메인, 에이전트 10개. 최종 시연은 입고부터 출고까지 5개 에이전트 파이프라인</li>
               <li>팀 구성: AI PM 1 (본인), 풀스택 1, 데이터 엔지니어 1, UX 디자이너 1, 비즈니스 애널리스트 1</li>
-              <li>본인 역할: 요구사항·에이전트 설계에 그치지 않고 설계 문서·런북 작성, KPI 대시보드·품질검사·출고·입고 화면 구현과 수정, 시연 준비까지 개발 전반에 관여. 작업은 Claude Code로</li>
+              <li>본인 역할: 요구사항·에이전트 설계와 함께 설계 문서·런북 작성, KPI 대시보드·품질검사·출고·입고 화면 구현과 수정, 시연 준비까지 개발 전반에 관여. 작업은 Claude Code로</li>
             </ul>
             <div class="tablewrap"><table class="spec">
               <thead><tr><th scope="col">본인 담당</th><th scope="col">내용</th></tr></thead>
@@ -491,7 +528,7 @@ wms-platform/
                 <tr><td>문서·시연</td><td>설계 스펙, 런북, 핸드오프 문서 작성. 라이브 시연 준비</td></tr>
                 <tr><td>조율</td><td>6단계 일정 관리, 팀 간 인터페이스 조정</td></tr>
               </tbody></table></div>
-            <p class="cap">팀 기술 구성: AWS Bedrock AgentCore(Claude Sonnet), Lambda, EventBridge, Aurora PostgreSQL, React 프런트</p>
+            <p class="cap">팀 기술 구성: AWS Bedrock AgentCore(Claude Sonnet), Lambda, EventBridge, Aurora PostgreSQL, React 프런트엔드</p>
           </div>
         </article>
 
@@ -500,12 +537,49 @@ wms-platform/
     </section>
 
     <section class="sec" id="crm">
-      <div class="sec-h"><h2>현업 프로젝트</h2><p>야놀자 · 원티드랩 · 9건. ML 결과 적용, 실험·분석, 도입, 운영 순. 제목을 누르면 펼쳐집니다</p></div>
+      <div class="sec-h"><h2>현업 프로젝트</h2><p>야놀자 · 원티드랩 · 10건. 지표 관리, ML 결과 적용, 실험·분석, 도입, 운영 순. 제목을 누르면 펼쳐집니다</p></div>
       <div class="proj-tools"><button type="button" id="toggle-all">모두 펼치기</button></div>
       
-<details class="proj" id="p02">
+<details class="proj" id="pkpi">
   <summary>
     <span class="pn">01</span>
+    <span class="pt">거래액 목표를 고객 지표로 나눈 KPI 대시보드</span>
+    <span class="po">야놀자<em>지표 관리</em></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="pbody">
+    <p class="pperiod">야놀자 · CRM마케팅파트 리더 · 파트·파트원 성과 관리</p>
+    <figure class="vis">
+      <div class="kpi">
+        <div class="r"><i class="hot">거래액</i><span class="op">=</span><i class="soft">구매 고객 수</i><span class="op">×</span><i class="soft">객단가</i></div>
+        <div class="r"><i class="soft">구매 고객 수</i><span class="op">=</span><i>유입</i><span class="op">×</span><i>퍼널 전환</i><small>가입 → 상품 목록 → 상세 → 예약 → 결제</small></div>
+        <div class="r"><i class="soft">객단가</i><span class="op">←</span><i>크로스셀 (구매 횟수)</i><span class="op">+</span><i>업셀 (같은 카테고리 단가)</i></div>
+      </div>
+      <figcaption>팀 KPI(거래액)를 CRM이 움직일 수 있는 고객 지표로 나눈 구조</figcaption>
+    </figure>
+    <div class="prose">
+      <span class="lede">배경</span>
+      <ul class="bullets">
+        <li>CRM팀이었지만 팀 KPI는 전사 거래액</li>
+        <li>거래액을 올리려면 구매 고객 수와 객단가를 함께 올려야 하는 구조</li>
+      </ul>
+      <span class="lede">대시보드 (본인 구축)</span>
+      <ul class="bullets">
+        <li>팀이 관리하는 고객 세그먼트 기준의 KPI 대시보드를 Tableau로 직접 구축</li>
+        <li>유입과 구매 고객 수를 매일 갱신하고, 전주 같은 요일·전년 같은 시기와 비교</li>
+        <li>지표가 떨어진 세그먼트를 찾아 다음 캠페인 편성에 반영</li>
+      </ul>
+      <div class="meta">
+        <span><b>역할</b>지표 분해, 대시보드 구축, 파트 KPI 관리</span>
+        <span><b>도구</b>Tableau</span>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="proj" id="p02">
+  <summary>
+    <span class="pn">02</span>
     <span class="pt">추천 API를 연결한 개인화 추천 메일</span>
     <span class="po">원티드랩<em>협업</em></span>
     <span class="chev" aria-hidden="true"></span>
@@ -516,9 +590,9 @@ wms-platform/
     <div class="prose">
           <span class="lede">문제</span>
           <ul class="bullets">
-            <li>매주 5개 회사를 일괄 추천하는 메일, 직군이 맞지 않는 추천 혼재</li>
-            <li>지원이 일부 회사에 몰리는 쏠림</li>
-            <li>CRM 마케터 1인, 전담 스쿼드 없음</li>
+            <li>모든 수신자에게 같은 회사 5곳을 추천하는 주간 메일. 직군이 맞지 않는 추천이 섞임</li>
+            <li>지원이 일부 회사에 쏠림</li>
+            <li>전담 스쿼드 없이 CRM 마케터 1인이 담당</li>
           </ul>
           <span class="lede">제안</span>
           <ul class="bullets">
@@ -535,7 +609,7 @@ wms-platform/
           <ul class="bullets">
             <li>유니크 클릭률 상승</li>
             <li>순지원자 수 매월 최고치 경신</li>
-            <li>알림톡 오픈율, 이메일보다 크게 높음</li>
+            <li>알림톡 오픈율이 이메일보다 크게 높음</li>
           </ul>
           <div class="meta">
             <span><b>역할</b>기획·제안, 큐레이션 로직 설계, QA, 제목 A/B 테스트, 채널 추가</span>
@@ -549,7 +623,7 @@ wms-platform/
 
 <details class="proj" id="p08">
   <summary>
-    <span class="pn">02</span>
+    <span class="pn">03</span>
     <span class="pt">후기 감정 점수 기반 고객 케어</span>
     <span class="po">야놀자<em>대조군 검증</em></span>
     <span class="chev" aria-hidden="true"></span>
@@ -563,13 +637,13 @@ wms-platform/
     <div class="sc pos"><b>긍정·중립</b><span>높은 편</span></div>
     <div class="sc pos2"><b>아주 긍정</b><span>점수 가장 높음</span></div>
   </div>
-  <figcaption>후기 감정 점수 4그룹 분류. 그룹별 메시지, 10%는 미발송 대조군</figcaption>
+  <figcaption>후기 감정 점수 4그룹 분류. 그룹별 메시지 발송, 일부는 미발송 대조군</figcaption>
 </figure>
     <div class="prose">
           <ul class="bullets">
-            <li><b>배경</b> 개발자는 슬랙 채널로 저평점 리뷰를 검토, 마케팅은 평점 데이터 미활용. 저평점 리뷰 고객은 이탈 가능성이 높음(&ldquo;앱 삭제하겠다&rdquo; 류)</li>
-            <li><b>데이터</b> 데이터팀이 후기를 NLP로 분석해 만든 감성 점수 테이블 확인. 담당자와 협의해 4그룹 분류 기준을 조정</li>
-            <li><b>실행</b> 전일 후기 작성 고객을 매일 분류해 그룹별 메시지 발송(90%), 10%는 미발송 대조군. 그룹별 문구는 생성형 AI로 초안 작성</li>
+            <li><b>배경</b> 개발자는 Slack 채널에서 저평점 리뷰를 검토, 마케팅은 평점 데이터 미활용. 저평점 리뷰 고객은 이탈 가능성이 높음(예: &ldquo;앱 삭제하겠다&rdquo;)</li>
+            <li><b>데이터</b> 데이터팀이 후기를 NLP로 분석해 만든 감정 점수 테이블 확인. 담당자와 협의해 4그룹 분류 기준을 조정</li>
+            <li><b>실행</b> 전일 후기 작성 고객을 매일 분류해 그룹별 메시지 발송, 일부는 미발송 대조군으로 유지. 그룹별 문구는 생성형 AI로 초안 작성</li>
           </ul>
           <div class="tablewrap">
             <table class="spec">
@@ -583,7 +657,7 @@ wms-platform/
             </table>
           </div>
           <ul class="bullets">
-            <li><b>결과</b> 미발송 대조군 대비 앱 접속률 +68.8%, 구매회원 구매 전환율 +20.3%, 국내숙소 구매 전환율 +15.5%. 특히 아주 부정 그룹에서 재방문 차이가 통계적으로 유의</li>
+            <li><b>결과</b> 미발송 대조군 대비 앱 접속률 +68.8%, 구매 회원 구매 전환율 +20.3%, 국내숙소 구매 전환율 +15.5%. 특히 아주 부정 그룹에서 재방문 차이가 통계적으로 유의</li>
           </ul>
 
         
@@ -593,7 +667,7 @@ wms-platform/
 
 <details class="proj" id="p06">
   <summary>
-    <span class="pn">03</span>
+    <span class="pn">04</span>
     <span class="pt">이탈 예방·복귀: 오퍼 테스트와 경제성 분석</span>
     <span class="po">야놀자<em>이탈 관리</em></span>
     <span class="chev" aria-hidden="true"></span>
@@ -614,7 +688,7 @@ wms-platform/
           <ul class="bullets">
             <li>이탈 기준 두 가지: 당월 미접속, 당월 미구매</li>
             <li>미접속 구간: 2주 / 1개월 / 1개월 초과(2개월·6개월·1년)</li>
-            <li>구간별 오퍼 차등: 활성 회원은 소액, 장기 이탈은 고액 쿠폰. 기간이 길수록 채널은 앱 밖으로</li>
+            <li>구간별 오퍼 차등: 활성 회원은 소액, 장기 이탈 회원은 고액 쿠폰. 미접속 기간이 길수록 문자처럼 앱 밖 채널 사용</li>
             <li>발송 방식: 구간별 주기적 대량 발송, 미발송 대조군 유지</li>
           </ul>
           <span class="lede">오퍼 유형 테스트 (코인 vs 쿠폰)</span>
@@ -636,7 +710,7 @@ wms-platform/
             <table class="spec">
               <thead><tr><th scope="col">대상</th><th scope="col">반응</th><th scope="col">미발송 대조군 대비</th><th scope="col">판단</th></tr></thead>
               <tbody>
-                <tr><td>유실적 활성 회원</td><td>CTR·구매 전환율 가장 높음</td><td>대조군도 활성 회원이라 오퍼 없이도 구매 → 증분 없음</td><td>오퍼 중단</td></tr>
+                <tr><td>구매 실적이 있는 활성 회원</td><td>CTR·구매 전환율 가장 높음</td><td>대조군도 활성 회원이라 오퍼 없이도 구매 → 증분 없음</td><td>오퍼 중단</td></tr>
                 <tr><td>이탈 임박·이탈 회원 (장기 미접속 포함)</td><td>—</td><td>대조군 자연 유입이 거의 없음 → 증분 확실</td><td>오퍼 집중</td></tr>
               </tbody>
             </table>
@@ -654,7 +728,7 @@ wms-platform/
 
 <details class="proj" id="p07">
   <summary>
-    <span class="pn">04</span>
+    <span class="pn">05</span>
     <span class="pt">리마인드 푸시 랜딩 A/B 테스트</span>
     <span class="po">야놀자<em>실험</em></span>
     <span class="chev" aria-hidden="true"></span>
@@ -676,7 +750,7 @@ wms-platform/
 </figure>
     <div class="prose">
           <ul class="bullets">
-            <li><b>관행</b> 숙소 탐색 후 미구매 리마인드 푸시는 늘 추천 페이지로 연결</li>
+            <li><b>관행</b> 숙소를 보고 구매하지 않은 고객에게 보내는 리마인드 푸시는 늘 추천 페이지로 연결</li>
             <li><b>발견</b> SQL 경로 분석 결과, 고객은 추천 페이지를 지나 다시 검색해 최근 본 숙소를 예약</li>
           </ul>
           <div class="tablewrap">
@@ -699,7 +773,7 @@ wms-platform/
 
 <details class="proj" id="p01">
   <summary>
-    <span class="pn">05</span>
+    <span class="pn">06</span>
     <span class="pt">실시간 트리거 발송을 위한 Braze 도입</span>
     <span class="po">야놀자<em>도입</em></span>
     <span class="chev" aria-hidden="true"></span>
@@ -750,7 +824,7 @@ wms-platform/
 
 <details class="proj" id="p05">
   <summary>
-    <span class="pn">06</span>
+    <span class="pn">07</span>
     <span class="pt">발송 빈도 기준과 파트 운영 방식</span>
     <span class="po">야놀자<em>운영 기준</em></span>
     <span class="chev" aria-hidden="true"></span>
@@ -771,7 +845,7 @@ wms-platform/
                 <tr><td>캠페인 태그</td><td>캠페인 유형 × 회원 구분 × 소재로 분류</td></tr>
                 <tr><td>태그별 빈도 상한</td><td>태그마다 차등, 트리거는 느슨하게</td></tr>
                 <tr><td>트리거 우선 보장</td><td>Braze 빈도 제한 설정 + 발송 시각 분리</td></tr>
-                <tr><td>효과 측정</td><td>처음 시도하는 캠페인은 모두 미노출·미발송 대조군 10%를 두고 비교</td></tr>
+                <tr><td>효과 측정</td><td>처음 시도하는 캠페인은 모두 미노출·미발송 대조군을 두고 비교</td></tr>
               </tbody>
             </table>
           </div>
@@ -792,7 +866,7 @@ wms-platform/
 
 <details class="proj" id="p03">
   <summary>
-    <span class="pn">07</span>
+    <span class="pn">08</span>
     <span class="pt">생애주기 구간 정의와 구간별 캠페인</span>
     <span class="po">야놀자<em>생애주기</em></span>
     <span class="chev" aria-hidden="true"></span>
@@ -823,14 +897,14 @@ wms-platform/
                 <tr><td>첫 구매 유도</td><td>가입 후 1일·7일·14일</td><td>첫 구매 쿠폰(매월 변경)</td><td>구매 전환율</td></tr>
                 <tr><td>재구매</td><td>구매 이력 회원, 관심사별(국내숙박·레저 등)</td><td>관심사 기반 타겟 트리거</td><td>CTR, 구매 전환율</td></tr>
                 <tr><td>크로스셀·업셀</td><td>카테고리 조합별 대상. 예: 제주 숙박 예약 회원 → 레저, 모텔만 재구매하는 회원 → 유사 가격대 부티크 호텔, 국내숙박 → 항공·해외숙소</td><td>팀 내 분석가가 만든 크로스 카테고리 대시보드로 조합 관리. 항공·해외숙소 X-sell 트리거 5종은 본인 기획·튜닝, 실행은 파트원</td><td>항공·해외숙소 X-sell: 미발송 대조군 대비 항공 퍼널 유입 +133%~+305%, 항공 구매 전환율 +561%(인앱)</td></tr>
-                <tr><td>멤버십(골드)</td><td>최근 1개월 30만 원 이상 또는 3회 이상 구매 → 1년 유지 (승급 조건은 멤버십팀 설계)</td><td>6단계 캠페인 설계 → 04</td><td>구매 전환율 미노출 대조군 대비 +35%</td></tr>
-                <tr><td>이탈</td><td>당월 미접속·미구매 회원, 기간별 구간</td><td>→ 06</td><td></td></tr>
+                <tr><td>멤버십(골드)</td><td>구매 실적 기준으로 승급, 1년 유지 (승급 조건은 멤버십팀 설계)</td><td>6단계 캠페인 설계 → 09</td><td>구매 전환율 미노출 대조군 대비 +35%</td></tr>
+                <tr><td>이탈</td><td>당월 미접속·미구매 회원, 기간별 구간</td><td>→ 04</td><td></td></tr>
               </tbody>
             </table>
           </div>
           <ul class="bullets">
             <li><b>제휴·전사 캠페인</b> OTT·배달·카드 제휴(NOL 카드는 여신금융협회 심의 대응, 채널별 팀 분담 리드, 초도 발급 목표 초과), 시즌 기획전, 신규 카테고리 런칭 홍보</li>
-            <li><b>채널</b> Paid = 카카오톡 / Owned = 푸시, 인앱, 이메일, 문자. 발송 빈도 푸시 &gt; 인앱 &gt; 카카오·문자 &gt; 이메일. 최근성은 접속일 기준(여행은 구매 주기가 길어 접속일이 관심도를 반영)</li>
+            <li><b>채널</b> Paid = 카카오톡 / Owned = 푸시, 인앱, 이메일, 문자. 발송 빈도 푸시 &gt; 인앱 &gt; 카카오톡·문자 &gt; 이메일. 최근성은 접속일 기준(여행은 구매 주기가 길어 접속일이 관심도를 반영)</li>
           </ul>
           <div class="meta">
             <span><b>역할</b>파트 리드, 채널 총괄, 파트원 3~4명</span>
@@ -844,7 +918,7 @@ wms-platform/
 
 <details class="proj" id="p04">
   <summary>
-    <span class="pn">08</span>
+    <span class="pn">09</span>
     <span class="pt">골드 클래스 멤버십 6단계 캠페인 설계</span>
     <span class="po">야놀자<em>멤버십</em></span>
     <span class="chev" aria-hidden="true"></span>
@@ -878,7 +952,7 @@ wms-platform/
             </table>
           </div>
           <ul class="bullets">
-            <li><b>데이터 보완</b> 실시간 행동(앱 실행, 상품 상세)은 Braze 트리거로, 취소 제외 구매 건수·쿠폰 사용 여부는 DW에서 SQL로 일 단위 스냅샷을 만들어 CRM 툴에 배치 연동</li>
+            <li><b>데이터 보완</b> 실시간 행동(앱 실행, 상품 상세)은 Braze 트리거로, 취소 제외 구매 건수·쿠폰 사용 여부는 DW에서 본인이 일 단위 스냅샷 SQL을 만들어 보고용 시트에 매일 쌓아 추적. 이후 데이터 담당자가 대시보드로 구축</li>
             <li><b>이탈 방어</b> 이탈 임박 회원이 앱을 열면 코인 캐시백 리워드 모달 노출</li>
             <li><b>결과</b> 구매 전환율 미노출 대조군 대비 +35%, 웰컴 쿠폰 다운로드율 리마인드 캠페인 전 대비 +300% 이상</li>
           </ul>
@@ -890,7 +964,7 @@ wms-platform/
 
 <details class="proj" id="p09">
   <summary>
-    <span class="pn">09</span>
+    <span class="pn">10</span>
     <span class="pt">캠페인 운영에 쓴 생성형 AI</span>
     <span class="po">야놀자<em>AI 활용</em></span>
     <span class="chev" aria-hidden="true"></span>
@@ -923,10 +997,10 @@ wms-platform/
           </ul>
           <h3>해외 여행 코스 추천 메일 자동 생성</h3>
           <ul class="bullets">
-            <li><b>배경</b> 전략 카테고리인 해외여행, 앱 내 해외 상품 탐색 고객은 극소수</li>
+            <li><b>배경</b> 해외여행은 전략 카테고리였지만, 앱에서 해외 상품을 탐색하는 고객은 극소수</li>
             <li><b>대상</b> 국내 고단가 호텔 탐색 고객을 해외 탐색으로 유도, 해외 탐색을 시작한 고객에게 특가·항공 프로모션</li>
             <li><b>콘텐츠</b> GPT로 국가별 여행 코스와 이미지를 자동 생성해 숙소·항공 정보와 함께 메일 구성</li>
-            <li><b>결과</b> CRM 랜딩 전환율이 높게 나오며 해외마케팅팀이 먼저 협업 요청</li>
+            <li><b>결과</b> CRM 랜딩 전환율이 높게 나온 뒤 해외마케팅팀이 먼저 협업 요청</li>
           </ul>
         
     </div>
@@ -967,10 +1041,10 @@ wms-platform/
       <section class="sec" id="skills">
         <div class="sec-h"><h2>역량</h2></div>
         <dl class="skills">
-          <div class="row"><dt>실험·분석</dt><dd>미노출/미발송 대조군 기반 증분·경제성 분석, A/B·다변량 테스트, 세그먼트 설계</dd></div>
-          <div class="row"><dt>데이터</dt><dd>SQL (Oracle, Presto, BigQuery), SAS, Tableau, Amplitude, GA</dd></div>
+          <div class="row"><dt>실험·분석</dt><dd>거래액 지표 분해와 KPI 관리, 미노출·미발송 대조군 기반 증분·경제성 분석, A/B·다변량 테스트, 세그먼트 설계</dd></div>
+          <div class="row"><dt>데이터</dt><dd>SQL (Oracle, Presto, BigQuery), SAS, Tableau (KPI 대시보드 직접 구축), Amplitude, GA</dd></div>
           <div class="row"><dt>AI 활용·개발</dt><dd>LLM 서비스 프로토타입 (Claude API), 멀티 에이전트 설계, 팀 GPTs 구축 (SQL·카피·리포트), Claude Code, React Native, FastAPI</dd></div>
-          <div class="row"><dt>도입·자동화</dt><dd>Braze (야놀자 도입 전담, 원티드랩 초기 구축), Liquid 가변값, SQL 스냅샷 배치 연동, 이메일 HTML·CSS</dd></div>
+          <div class="row"><dt>도입·자동화</dt><dd>Braze (야놀자 도입 전담, 원티드랩 초기 구축), Liquid 가변값, SQL 일 단위 스냅샷, 이메일 HTML·CSS</dd></div>
           <div class="row"><dt>고객 생애주기</dt><dd>생애주기 구간 설계, 멤버십 풀퍼널 설계, 발송 빈도 기준 설계</dd></div>
           <div class="row"><dt>언어</dt><dd>한국어 (모국어), 영어</dd></div>
         </dl>
@@ -1036,14 +1110,14 @@ wms-platform/
   const seg = document.querySelector('.seg'), segNote = seg.querySelector('.seg-note');
   const crmSec = document.getElementById('crm'), aiSec = document.getElementById('aiproj');
   const NOTE = {
-    recruiter: '<b>채용 담당자</b>용으로 현업 프로젝트 중 추천 API 적용·감정 점수 활용·경제성 분석 3건(01·02·03)을 펼쳐 두었습니다.',
+    recruiter: '<b>채용 담당자</b>용으로 현업 프로젝트 중 KPI 대시보드·추천 API 적용·경제성 분석 3건(01·02·04)을 펼쳐 두었습니다.',
     alumni: '<b>동문·네트워킹</b>이시면 AI 프로젝트부터 보시면 됩니다. 이력은 위 "요약" 칸에 있습니다.',
     browse: '<b>구경</b>이시면 "AI로 일하는 방식을 바꾼 일" 카드 여섯 장만 보셔도 됩니다.'
   };
   const applySeg = (key, fromUser) => {
     seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.seg === key));
     all.forEach(d => d.open = false);
-    if (key === 'recruiter') ['p02','p08','p06'].forEach(i => document.getElementById(i).open = true);
+    if (key === 'recruiter') ['pkpi','p02','p06'].forEach(i => document.getElementById(i).open = true);
     sync();
     let note = NOTE[key];
     if (counts) { const n = counts['seg_' + key] || 0; if (n > 0) note += ' 지금까지 같은 선택 ' + n.toLocaleString('ko-KR') + '명.'; }
