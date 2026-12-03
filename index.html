@@ -10,15 +10,20 @@
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 :root {
-  --bg: #FFFFFF; --surface: #F3F5FC; --surface-2: #E9ECFA;
-  --ink: #0F1330; --body: #363B5C; --muted: #7A809E; --line: #DCE0F0; --line-soft: #EBEEF8;
-  --accent: #2F43F2; --accent-ink: #FFFFFF; --accent-soft: #E4E8FF; --accent-deep: #1D2BB8;
-  --warn: #F2602F;
+  --bg: #FFFFFF; --surface: #F6F6F4; --surface-2: #ECECE8;
+  --ink: #161616; --body: #3B3B3B; --muted: #6B6B6B; --line: #DEDEDA; --line-soft: #EDEDEA;
+  /* 강조색: 이 한 줄만 바꾸면 soft·deep은 자동으로 따라감 */
+  --accent: #B3262E; --accent-ink: #FFFFFF;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--bg));
+  --accent-deep: color-mix(in srgb, var(--accent) 78%, #000);
+  --warn: #B4542F;
 }
 :root[data-theme="dark"] {
-  --bg: #0D1024; --surface: #151A38; --surface-2: #1D2347;
-  --ink: #F1F2FA; --body: #C3C7DF; --muted: #868CB0; --line: #2A3059; --line-soft: #1F254A;
-  --accent: #7F8EFF; --accent-ink: #0D1024; --accent-soft: #232C66; --accent-deep: #AEB8FF;
+  --bg: #121212; --surface: #1B1B1B; --surface-2: #252525;
+  --ink: #F0F0EE; --body: #C9C9C5; --muted: #8E8E8A; --line: #343432; --line-soft: #242424;
+  --accent: #F08A8A; --accent-ink: #121212;
+  --accent-soft: color-mix(in srgb, var(--accent) 18%, var(--bg));
+  --accent-deep: color-mix(in srgb, var(--accent) 70%, #fff);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
@@ -39,62 +44,34 @@ strong, b { color: var(--ink); font-weight: 700; }
 /* ---------- top nav ---------- */
 .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); }
 .top .wrap { display: flex; align-items: center; gap: 1rem; height: 3.5rem; }
-.brand { font-weight: 800; color: var(--ink); letter-spacing: -.02em; white-space: nowrap; }
+.brand { font-weight: 700; color: var(--ink); letter-spacing: -.02em; white-space: nowrap; }
 .brand:hover { text-decoration: none; color: var(--accent); }
 .menu { display: flex; gap: .25rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .menu::-webkit-scrollbar { display: none; }
-.menu a { color: var(--muted); font-size: .9rem; font-weight: 600; padding: .35rem .65rem; border-radius: 999px; white-space: nowrap; }
+.menu a { color: var(--muted); font-size: .9rem; font-weight: 600; padding: .35rem .65rem; border-radius: 6px; white-space: nowrap; }
 .menu a:hover { color: var(--ink); background: var(--surface); text-decoration: none; }
 .menu a.on { color: var(--accent); background: var(--accent-soft); }
-.theme { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 2rem; height: 2rem; border-radius: 999px; cursor: pointer; font-size: .95rem; line-height: 1; flex: none; }
+.theme { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 2rem; height: 2rem; border-radius: 6px; cursor: pointer; font-size: .95rem; line-height: 1; flex: none; }
 .theme:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- hero ---------- */
 .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); display: grid; gap: 2.5rem; align-items: center; }
-@media (min-width: 56rem) { .hero { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(2rem, 6vw, 5rem); } }
 .hero .who { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.5rem; }
-.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: .95rem; }
-.who .nm { color: var(--ink); font-weight: 800; font-size: 1.05rem; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: .95rem; }
+.who .nm { color: var(--ink); font-weight: 700; font-size: 1.05rem; }
 .who .rl { color: var(--muted); font-size: .9rem; }
-.hero h1 { font-size: clamp(1.3rem, 2.35vw, 1.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.4; text-wrap: balance; }
+.hero h1 { font-size: clamp(1.6rem, 3.3vw, 2.35rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.35; text-wrap: balance; }
 .hero h1 span { display: block; }
-.hero h1 mark { background: none; color: var(--accent); }
-.hero .now { margin: 1.5rem 0 0; padding: .9rem 1.1rem 1rem; background: var(--surface); border-radius: 12px; color: var(--body); font-size: .95rem; line-height: 1.6; display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; max-width: 40rem; }
+.hero .now { margin: 1.5rem 0 0; padding: .9rem 1.1rem 1rem; background: var(--surface); border-radius: 6px; color: var(--body); font-size: .95rem; line-height: 1.6; display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; max-width: 40rem; }
 .hero .now b { color: var(--accent); font-size: .8rem; padding-top: .2rem; }
 .hero .now ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .25rem; }
 .hero .now a { color: var(--accent); font-weight: 700; white-space: nowrap; }
 .hero .links { margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.btn { display: inline-flex; align-items: center; gap: .35rem; border-radius: 10px; padding: .6rem 1.05rem; font-size: .92rem; font-weight: 700; color: var(--ink); background: var(--surface-2); box-shadow: inset 0 -2px 0 rgba(15,19,48,.08); transition: transform .12s ease, background .12s ease; }
-.btn:hover { text-decoration: none; background: var(--accent-soft); color: var(--accent-deep); transform: translateY(-1px); }
+.btn { display: inline-flex; align-items: center; gap: .35rem; border-radius: 6px; padding: .55rem 1rem; font-size: .92rem; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); }
+.btn:hover { text-decoration: none; border-color: var(--ink); }
 .btn .ext { color: var(--muted); font-size: .85em; }
-.btn.pri { background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 16px -8px var(--accent), inset 0 -2px 0 rgba(0,0,0,.18); }
-.btn.pri:hover { background: var(--accent-deep); color: #fff; }
-/* segment chips */
-.seg { margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
-.seg-q { color: var(--muted); font-size: .85rem; font-weight: 600; margin-right: .2rem; }
-.seg button { appearance: none; font: inherit; font-size: .85rem; font-weight: 700; color: var(--body); background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; transition: border-color .12s, color .12s, background .12s; }
-.seg button:hover { border-color: var(--accent); color: var(--accent); }
-.seg button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.seg-note { flex-basis: 100%; margin: .25rem 0 0; color: var(--muted); font-size: .85rem; min-height: 1.2em; }
-.seg-note b { color: var(--accent); }
-/* stacked real push cards */
-.stack { position: relative; margin: 0; display: grid; gap: .75rem; }
-.stack img { border-radius: 14px; box-shadow: 0 12px 40px -18px rgba(15,19,48,.45); border: 1px solid var(--line-soft); }
-@media (min-width: 56rem) {
-  .stack { height: 17.5rem; max-width: 19rem; width: 100%; justify-self: end; }
-  .stack img { position: absolute; width: 86%; left: 0; transition: transform .25s ease; }
-  .stack img:nth-child(1) { top: 0; left: 7%; transform: rotate(-2deg); z-index: 1; }
-  .stack img:nth-child(2) { top: 5.6rem; left: 12%; transform: rotate(1.5deg); z-index: 3; width: 88%; }
-  .stack img:nth-child(3) { top: 14.2rem; left: 0; transform: rotate(-1deg); z-index: 2; }
-  .stack:hover img { transform: rotate(0); }
-}
-.stack figcaption { color: var(--muted); font-size: .8rem; }
-@keyframes arrive { 0% { opacity: 0; translate: 0 -28px; } 70% { opacity: 1; translate: 0 4px; } 100% { opacity: 1; translate: 0 0; } }
-.stack img { animation: arrive .55s cubic-bezier(.2,.8,.2,1) both; }
-.stack img:nth-child(1) { animation-delay: .15s; } .stack img:nth-child(3) { animation-delay: .55s; } .stack img:nth-child(2) { animation-delay: .95s; }
-@media (prefers-reduced-motion: reduce) { .stack img { animation: none; } }
-@media (max-width: 55.99rem) { .stack img:nth-child(n+2) { display: none; } }
-@media (min-width: 56rem) { .stack figcaption { position: absolute; bottom: -1.5rem; left: 0; } }
+.btn.pri { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn.pri:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
 
 /* ---------- timeline (monthly gantt, 2018.1–2027.2 = 110 cols) ---------- */
 .tl { padding-block: 1rem 3rem; }
@@ -108,7 +85,7 @@ strong, b { color: var(--ink); font-weight: 700; }
 .g-years { position: relative; }
 .g-years > span:first-child { margin-left: 0; }
 .g-ys { display: grid; grid-template-columns: repeat(110, 1fr); }
-.g-l b { display: block; color: var(--ink); font-weight: 800; font-size: .9rem; line-height: 1.3; }
+.g-l b { display: block; color: var(--ink); font-weight: 700; font-size: .9rem; line-height: 1.3; }
 .g-l span { display: block; color: var(--muted); font-size: .74rem; line-height: 1.3; }
 .g-t { display: grid; grid-template-columns: repeat(110, 1fr); height: 1.35rem; align-items: center;
   background-image: repeating-linear-gradient(to right, var(--line-soft) 0 1px, transparent 1px calc(100% / 110 * 12)); background-position: 0 0; }
@@ -126,16 +103,15 @@ strong, b { color: var(--ink); font-weight: 700; }
 /* ---------- sections ---------- */
 .sec { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line-soft); }
 .sec-h { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-.sec-h h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.03em; position: relative; padding-top: .9rem; }
-.sec-h h2::before { content: ""; position: absolute; top: 0; left: 0; width: 2rem; height: 4px; border-radius: 2px; background: var(--accent); }
+.sec-h h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); font-weight: 700; letter-spacing: -.025em; }
 .sec-h p { margin: 0; color: var(--muted); }
 
 /* flow (운영 체계) */
 .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.9rem 1.75rem; }
 @media (min-width: 56rem) { .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-.flow li { position: relative; background: var(--surface); border-radius: 14px; padding: 1rem 1.05rem 1.05rem; display: grid; gap: .3rem; align-content: start; }
+.flow li { position: relative; background: var(--surface); border-radius: 6px; padding: 1rem 1.05rem 1.05rem; display: grid; gap: .3rem; align-content: start; }
 .flow li.ai { background: var(--accent); color: var(--accent-ink); }
-.flow h3 { font-size: .95rem; font-weight: 800; }
+.flow h3 { font-size: .95rem; font-weight: 700; }
 .flow li.ai h3, .flow li.ai p, .flow li.ai small { color: var(--accent-ink); }
 .flow p { margin: 0; font-size: .875rem; line-height: 1.55; }
 .flow small { font-size: .75rem; color: var(--muted); }
@@ -151,7 +127,7 @@ strong, b { color: var(--ink); font-weight: 700; }
 @media (min-width: 56rem) { .two { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; } }
 .shots { margin: 0; display: grid; gap: .6rem; }
 .shots.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.shots img { border-radius: 12px; border: 1px solid var(--line-soft); background: var(--surface); }
+.shots img { border-radius: 6px; border: 1px solid var(--line-soft); background: var(--surface); }
 .shots figcaption { grid-column: 1 / -1; color: var(--muted); font-size: .8rem; }
 
 /* tables */
@@ -165,20 +141,21 @@ td:nth-child(3) a { white-space: nowrap; }
 @media (max-width: 47.99rem) { table.spec, .two table { min-width: 30rem; } }
 
 /* AX grid */
-.ax { display: grid; gap: 1rem; }
-@media (min-width: 48rem) { .ax { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.ax a.card { display: grid; gap: .4rem; padding: 1.1rem 1.2rem 1.2rem; background: var(--surface); border-radius: 14px; color: var(--body); border: 1px solid transparent; }
-.ax a.card:hover { text-decoration: none; border-color: var(--accent); }
-.ax .card h3 { font-size: 1.05rem; font-weight: 800; }
-.ax .card p { margin: 0; font-size: .92rem; line-height: 1.6; }
-.ax .card small { color: var(--accent); font-weight: 700; font-size: .8rem; }
-.code { margin: 1.25rem 0 0; padding: 1rem 1.1rem; overflow-x: auto; background: var(--ink); color: #D8DCF3; border-radius: 14px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .76rem; line-height: 1.65; white-space: pre; word-break: normal; }
-:root[data-theme="dark"] .code { background: #080A1A; }
-.code .c { color: #8A92BD; } .code .k { color: #9FB0FF; font-weight: 700; }
+.ax { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ax li { border-bottom: 1px solid var(--line-soft); }
+.ax a { display: grid; gap: .15rem; padding: .95rem 0; color: var(--body); }
+@media (min-width: 48rem) { .ax a { grid-template-columns: 9.5rem minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem; align-items: baseline; } }
+.ax a:hover { text-decoration: none; }
+.ax a:hover b { color: var(--accent); }
+.ax small { color: var(--muted); font-size: .82rem; }
+.ax b { font-size: 1rem; }
+.ax span { font-size: .92rem; line-height: 1.6; }
+.code { margin: 1rem 0 0; padding: 1rem 1.1rem; overflow-x: auto; background: var(--surface); color: var(--body); border-radius: 6px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .76rem; line-height: 1.65; white-space: pre; word-break: normal; }
+.code .c { color: var(--muted); } .code .k { color: var(--ink); font-weight: 700; }
 
 /* ---------- collapsible projects ---------- */
 .proj-tools { display: flex; justify-content: flex-end; margin: -.5rem 0 .75rem; }
-.proj-tools button { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--body); border-radius: 999px; padding: .35rem .85rem; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.proj-tools button { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--body); border-radius: 6px; padding: .35rem .85rem; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
 .proj-tools button:hover { border-color: var(--accent); color: var(--accent); }
 .proj { border-top: 1px solid var(--line-soft); }
 .proj:last-of-type { border-bottom: 1px solid var(--line-soft); }
@@ -188,7 +165,7 @@ td:nth-child(3) a { white-space: nowrap; }
 .pn { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; font-size: .9rem; }
 .pt { color: var(--ink); font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; }
 .po { color: var(--muted); font-size: .85rem; white-space: nowrap; }
-.po em { font-style: normal; margin-left: .5rem; padding: .15rem .5rem; border-radius: 999px; background: var(--surface); color: var(--body); font-size: .75rem; font-weight: 600; }
+.po em { font-style: normal; margin-left: .5rem; padding: .15rem .5rem; border-radius: 6px; background: var(--surface); color: var(--body); font-size: .75rem; font-weight: 600; }
 .chev { width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); justify-self: center; transition: transform .2s ease; }
 .proj[open] .chev { transform: rotate(-135deg); }
 @media (max-width: 47.99rem) { .proj summary { grid-template-columns: 2rem minmax(0, 1fr) 1.25rem; } .po { display: none; } }
@@ -197,7 +174,7 @@ td:nth-child(3) a { white-space: nowrap; }
 .pperiod { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
 .prose { max-width: 66ch; }
 .prose .lede { display: block; margin: 1.25rem 0 .35rem; font-size: .8rem; font-weight: 700; color: var(--accent); }
-.prose h3 { font-size: 1.1rem; font-weight: 800; margin: 1.75rem 0 .75rem; }
+.prose h3 { font-size: 1.1rem; font-weight: 700; margin: 1.75rem 0 .75rem; }
 .bullets { margin: 0 0 1rem; padding: 0; list-style: none; display: grid; gap: .6rem; }
 .bullets li { padding-left: 1.1rem; position: relative; }
 .bullets li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
@@ -207,32 +184,31 @@ td:nth-child(3) a { white-space: nowrap; }
 .meta span b { color: var(--ink); font-size: .75rem; margin-right: .4rem; }
 
 /* ---------- CSS visuals ---------- */
-.vis { margin: 0 0 1.5rem; padding: 1.1rem 1.2rem; background: var(--surface); border-radius: 14px; }
+.vis { margin: 0 0 1.5rem; padding: 1.1rem 1.2rem; background: var(--surface); border-radius: 6px; }
 .vis figcaption { color: var(--muted); font-size: .8rem; margin-top: .75rem; }
 .ba { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .75rem; align-items: center; }
 .ba + .ba { margin-top: .6rem; }
 .ba-k { font-size: .8rem; font-weight: 700; color: var(--muted); }
 .chain { display: flex; flex-wrap: wrap; gap: .6rem 1.7rem; align-items: center; }
-.chain i { font-style: normal; font-size: .85rem; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .3rem .6rem; position: relative; }
+.chain i { font-style: normal; font-size: .85rem; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .3rem .6rem; position: relative; }
 .chain i + i::before { content: "→"; position: absolute; left: -1.3rem; color: var(--muted); font-weight: 400; }
 .chain i.slow { background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--bg) 6px 12px); color: var(--muted); border-style: dashed; }
 .chain i.hot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
 .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
 .stages li { display: grid; gap: .3rem; }
-.stages b { display: block; background: var(--accent-soft); color: var(--accent-deep); font-size: .82rem; font-weight: 800; padding: .4rem .5rem; text-align: center; }
-.stages li:first-child b { border-radius: 8px 0 0 8px; } .stages li:last-child b { border-radius: 0 8px 8px 0; background: var(--surface-2); color: var(--muted); }
+.stages b { display: block; background: var(--accent-soft); color: var(--accent-deep); font-size: .82rem; font-weight: 700; padding: .4rem .5rem; text-align: center; }
+.stages li:first-child b { border-radius: 6px 0 0 8px; } .stages li:last-child b { border-radius: 0 6px 6px 0; background: var(--surface-2); color: var(--muted); }
 .stages span { font-size: .74rem; color: var(--body); text-align: center; line-height: 1.4; }
-@media (max-width: 47.99rem) { .stages { grid-template-columns: repeat(3, 1fr); } .stages li:nth-child(3) b { border-radius: 0 8px 8px 0; } .stages li:nth-child(4) b { border-radius: 8px 0 0 8px; } }
+@media (max-width: 47.99rem) { .stages { grid-template-columns: repeat(3, 1fr); } .stages li:nth-child(3) b { border-radius: 0 6px 6px 0; } .stages li:nth-child(4) b { border-radius: 6px 0 0 8px; } }
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .steps li { display: flex; align-items: center; gap: .45rem; font-size: .85rem; }
-.steps b { width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: .8rem; font-weight: 800; }
-.steps li:last-child b { background: var(--ink); }
+.steps b { color: var(--muted); font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .steps li + li { position: relative; padding-left: .9rem; }
 .steps li + li::before { content: ""; position: absolute; left: 0; top: 50%; width: .5rem; height: 2px; background: var(--line); }
 .kpi { display: grid; gap: .6rem; }
 .kpi .r { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .45rem; font-size: .85rem; }
-.kpi .r i { font-style: normal; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .3rem .6rem; }
+.kpi .r i { font-style: normal; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .3rem .6rem; }
 .kpi .r i.hot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .kpi .r i.soft { background: var(--accent-soft); border-color: transparent; color: var(--accent-deep); font-weight: 700; }
 .kpi .op { color: var(--muted); font-weight: 700; }
@@ -240,10 +216,10 @@ td:nth-child(3) a { white-space: nowrap; }
 .matrix { display: grid; grid-template-columns: minmax(7rem, 1.2fr) 1fr 1fr; gap: 4px; font-size: .85rem; }
 .matrix .mh { font-weight: 700; color: var(--muted); font-size: .78rem; padding: .3rem .4rem; }
 .matrix .mk { font-weight: 700; color: var(--ink); padding: .55rem .4rem; }
-.matrix .mc { background: var(--bg); border: 1px solid var(--line-soft); border-radius: 8px; padding: .55rem .6rem; text-align: center; color: var(--muted); }
-.matrix .mc.win { background: var(--accent-soft); color: var(--accent-deep); font-weight: 800; border-color: transparent; }
+.matrix .mc { background: var(--bg); border: 1px solid var(--line-soft); border-radius: 6px; padding: .55rem .6rem; text-align: center; color: var(--muted); }
+.matrix .mc.win { background: var(--accent-soft); color: var(--accent-deep); font-weight: 700; border-color: transparent; }
 .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 24rem; }
-.phone { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: .9rem .8rem; min-height: 10rem; display: grid; gap: .5rem; align-content: start; }
+.phone { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem .8rem; min-height: 10rem; display: grid; gap: .5rem; align-content: start; }
 .phone b { font-size: .8rem; color: var(--muted); }
 .phone .ph-t { font-size: .8rem; font-weight: 700; color: var(--ink); }
 .phone i { display: block; height: 1.2rem; border-radius: 4px; background: var(--surface-2); }
@@ -251,20 +227,20 @@ td:nth-child(3) a { white-space: nowrap; }
 .phone.pick { border-color: var(--accent); }
 .vote { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .vote-q { flex-basis: 100%; font-size: .9rem; color: var(--ink); font-weight: 600; }
-.vote button { appearance: none; font: inherit; font-size: .85rem; font-weight: 700; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: .45rem .9rem; cursor: pointer; }
+.vote button { appearance: none; font: inherit; font-size: .85rem; font-weight: 700; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px; padding: .45rem .9rem; cursor: pointer; }
 .vote button:hover { border-color: var(--accent); color: var(--accent); }
 .vote button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .vote button:disabled { cursor: default; opacity: .9; }
 .vote-r { flex-basis: 100%; margin: .5rem 0 0; font-size: .9rem; line-height: 1.6; }
 .vote-r b { color: var(--accent); margin-right: .4rem; }
 .vote-tally { display: block; color: var(--muted); font-size: .8rem; margin-top: .25rem; }
-.ph-badge { position: absolute; top: .6rem; right: .6rem; background: var(--accent); color: var(--accent-ink); font-size: .7rem; font-weight: 800; padding: .15rem .45rem; border-radius: 999px; }
+.ph-badge { position: absolute; top: .6rem; right: .6rem; background: var(--accent); color: var(--accent-ink); font-size: .7rem; font-weight: 700; padding: .15rem .45rem; border-radius: 6px; }
 .scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.sc { padding: .6rem .5rem; border-radius: 8px; display: grid; gap: .15rem; }
+.sc { padding: .6rem .5rem; border-radius: 6px; display: grid; gap: .15rem; }
 .sc b { font-size: .82rem; color: var(--ink); }
 .sc span { font-size: .72rem; color: var(--muted); }
-.sc.neg2 { background: color-mix(in srgb, var(--warn) 28%, var(--bg)); } .sc.neg { background: color-mix(in srgb, var(--warn) 12%, var(--bg)); }
-.sc.pos { background: var(--accent-soft); } .sc.pos2 { background: color-mix(in srgb, var(--accent) 38%, var(--bg)); }
+.sc.neg2 { background: color-mix(in srgb, var(--accent) 30%, var(--bg)); } .sc.neg { background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.sc.pos { background: var(--surface-2); } .sc.pos2 { background: color-mix(in srgb, var(--ink) 22%, var(--bg)); }
 @media (max-width: 47.99rem) { .scale { grid-template-columns: repeat(2, 1fr); } }
 
 /* ---------- AI projects ---------- */
@@ -272,27 +248,31 @@ td:nth-child(3) a { white-space: nowrap; }
 .story li { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: .7rem 0; }
 .story li + li { border-top: 1px dashed var(--line); }
 .story svg { width: 100%; height: auto; display: block; }
-.story b { display: block; color: var(--ink); font-size: .92rem; font-weight: 800; line-height: 1.4; }
-.story b::before { counter-increment: st; content: counter(st); display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; margin-right: .45rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: .72rem; font-weight: 800; vertical-align: .08em; }
+.story b { display: block; color: var(--ink); font-size: .92rem; font-weight: 700; line-height: 1.4; }
+.story b::before { counter-increment: st; content: counter(st) ". "; color: var(--muted); font-variant-numeric: tabular-nums; }
 .story span { display: block; margin-top: .2rem; color: var(--body); font-size: .84rem; line-height: 1.55; }
 .story .f-bg { fill: var(--bg); } .story .f-ac { fill: var(--accent); } .story .f-soft { fill: var(--accent-soft); } .story .f-line { fill: var(--line); } .story .f-on { fill: var(--accent-ink); opacity: .9; }
 .story .k-ink { stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; } .story .k-line { stroke: var(--line); stroke-width: 1.2; }
 .story .k-on { stroke: var(--accent-ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .story .k-ac { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .story .nofill { fill: none; }
-.story .t-on { fill: var(--accent-ink); font-weight: 800; font-size: 15px; font-family: inherit; } .story .t-on.s { font-size: 9px; }
+.sum svg { max-width: 26rem; }
+.sum .lb { fill: var(--body); font-size: 13px; font-weight: 600; font-family: inherit; }
+.sum .k-line { stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.story .t-on { fill: var(--accent-ink); font-weight: 700; font-size: 15px; font-family: inherit; } .story .t-on.s { font-size: 9px; }
 .aiproj { display: grid; gap: 2.5rem; }
 .aiproj article { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
 .aiproj article > * { min-width: 0; }
 @media (min-width: 56rem) { .aiproj article { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; align-items: start; } }
-.aiproj h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
+.aiproj h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+.h3s { display: block; margin-top: .15rem; font-size: .95rem; font-weight: 500; color: var(--body); letter-spacing: -.01em; }
 .aiproj .sub { margin: .25rem 0 1rem; color: var(--muted); font-size: .9rem; }
-.tree { margin: 0; padding: 1rem 1.1rem; background: var(--surface); border-radius: 14px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .76rem; line-height: 1.6; color: var(--body); white-space: pre; overflow-x: auto; word-break: normal; }
+.tree { margin: 0; padding: 1rem 1.1rem; background: var(--surface); border-radius: 6px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .76rem; line-height: 1.6; color: var(--body); white-space: pre; overflow-x: auto; word-break: normal; }
 
 /* ---------- skills / career ---------- */
 .skills { margin: 0; display: grid; gap: .9rem; }
 .skills .row { display: grid; gap: .15rem; }
 @media (min-width: 48rem) { .skills .row { grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; } }
-.skills dt { color: var(--ink); font-weight: 800; font-size: .9rem; }
+.skills dt { color: var(--ink); font-weight: 700; font-size: .9rem; }
 .skills dd { margin: 0; max-width: 66ch; }
 .contact { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 600; }
 mark.todo { background: #FFE7A3; color: #5A4300; padding: 0 .3em; border-radius: 4px; }
@@ -321,14 +301,7 @@ mark.todo { background: #FFE7A3; color: #5A4300; padding: 0 .3em; border-radius:
     <section class="hero" id="intro">
       <div>
         <p class="who"><span><span class="nm">김영균</span><br><span class="rl">Data · Experiment · AI Product</span></span></p>
-        <h1><span>8년간 고객 데이터로 문제를 찾고 실험으로 검증.</span><span>지금은 <mark>AI를 제품과 업무에 적용하는 일</mark>로 넓히는 중.</span></h1>
-        <div class="seg" role="group" aria-label="어떤 분이세요?">
-          <span class="seg-q">어떤 분이세요?</span>
-          <button type="button" data-seg="recruiter">채용 담당자</button>
-          <button type="button" data-seg="alumni">동문·네트워킹</button>
-          <button type="button" data-seg="browse">그냥 구경</button>
-          <p class="seg-note" aria-live="polite"></p>
-        </div>
+        <h1><span>8년간 고객 데이터로 문제를 찾고 실험으로 검증.</span><span>지금은 AI를 제품과 업무에 적용하는 일로 넓히는 중.</span></h1>
         <div class="now"><b>요약</b><ul><li>KAIST MBA 마지막 학기, 2027.2 졸업 예정</li><li>2026 상반기 카네기멜론 방문학자, AI Intensive Program 수료</li><li>야놀자 CRM마케팅파트 2020.10~2026.1 (2022년부터 파트리더). 팀 KPI인 거래액을 고객 지표로 나눠 관리, Braze 도입 전담 · <a href="#pkpi">바로 가기 ↓</a></li><li>AI·데이터 프로젝트 5건: LLM 서비스 PM, 추천 모델·AI 질의용 데이터 마트, 업무 자동화, 멀티 에이전트 설계, 앱 개발 · <a href="#aiproj">바로 가기 ↓</a></li></ul></div>
         <p class="links">
           <a class="btn pri" href="mailto:yeongkyun.kr@gmail.com">이메일 보내기</a>
@@ -336,70 +309,48 @@ mark.todo { background: #FFE7A3; color: #5A4300; padding: 0 .3em; border-radius:
           <a class="btn" href="https://github.com/yeongkyunkr-dot" target="_blank" rel="noopener noreferrer">GitHub <span class="ext" aria-hidden="true">↗</span></a>
         </p>
       </div>
-      <figure class="stack">
-        <img src="assets/wms-aog.png" alt="긴급(AOG) 부품 도착 알림이 뜬 멀티 에이전트 창고 시스템 화면" width="1600" height="867">
-        <img src="assets/push-ab.jpg" alt="같은 호텔 이미지에 제목만 다른 푸시 두 건" width="602" height="290">
-        <figcaption>위: 멀티 에이전트 창고 시스템 화면(팀 결과물) · 아래: 제목만 바꾼 푸시 A/B 테스트</figcaption>
-      </figure>
     </section>
 
     <section class="tl" aria-label="경력 타임라인">
       <div class="gantt">
         <div class="g-years" aria-hidden="true"><div class="g-ys"><span style="grid-column:1/13">2018</span><span style="grid-column:13/25">2019</span><span style="grid-column:25/37">2020</span><span style="grid-column:37/49">2021</span><span style="grid-column:49/61">2022</span><span style="grid-column:61/73">2023</span><span style="grid-column:73/85">2024</span><span style="grid-column:85/97">2025</span><span style="grid-column:97/109">2026</span><span style="grid-column:109/111;white-space:nowrap;overflow:visible">2027</span></div></div>
-        <div class="g-row"><div class="g-l"><b>하나카드</b><span>타겟마케팅부 · 2018.1–2020.3</span></div><div class="g-t"><i class="g-b soft" style="grid-column:1/28" title="하나카드 2018.1–2020.3"></i></div></div>
-        <div class="g-row"><div class="g-l"><b>원티드랩</b><span>CRM 매니저 · 2020.4–2020.10</span></div><div class="g-t"><i class="g-b soft" style="grid-column:28/35" title="원티드랩 2020.4–2020.10"></i></div></div>
-        <div class="g-row"><div class="g-l"><b>야놀자</b><span>CRM마케팅파트 · 2020.10–2026.1</span></div><div class="g-t"><i class="g-b mid" style="grid-column:34/49" title="매니저 2020.10–2021.12"></i><i class="g-b full" style="grid-column:49/98" title="파트리더 2022.1–2026.1">파트리더 2022.1~</i></div></div>
-        <div class="g-row"><div class="g-l"><b>KAIST MBA</b><span>Global Business Analytics · 2025.2–2027.2</span></div><div class="g-t"><i class="g-b edu" style="grid-column:86/111" title="KAIST MBA 2025.2–2027.2"></i></div></div>
-        <div class="g-row"><div class="g-l"><b>Carnegie Mellon</b><span>Visiting Scholar, CS · 2026.1–2026.7</span></div><div class="g-t"><i class="g-b ink" style="grid-column:97/104" title="CMU 2026.1–2026.7"></i></div></div>
+        <div class="g-row"><div class="g-l"><b>하나카드</b><span>타겟마케팅부, 2018.1–2020.3</span></div><div class="g-t"><i class="g-b soft" style="grid-column:1/28" title="하나카드 2018.1–2020.3"></i></div></div>
+        <div class="g-row"><div class="g-l"><b>원티드랩</b><span>CRM 매니저, 2020.4–2020.10</span></div><div class="g-t"><i class="g-b soft" style="grid-column:28/35" title="원티드랩 2020.4–2020.10"></i></div></div>
+        <div class="g-row"><div class="g-l"><b>야놀자</b><span>CRM마케팅파트, 2020.10–2026.1</span></div><div class="g-t"><i class="g-b mid" style="grid-column:34/49" title="매니저 2020.10–2021.12"></i><i class="g-b full" style="grid-column:49/98" title="파트리더 2022.1–2026.1">파트리더 2022.1~</i></div></div>
+        <div class="g-row"><div class="g-l"><b>KAIST MBA</b><span>Global Business Analytics, 2025.2–2027.2</span></div><div class="g-t"><i class="g-b edu" style="grid-column:86/111" title="KAIST MBA 2025.2–2027.2"></i></div></div>
+        <div class="g-row"><div class="g-l"><b>Carnegie Mellon</b><span>Visiting Scholar(CS), 2026.1–2026.7</span></div><div class="g-t"><i class="g-b ink" style="grid-column:97/104" title="CMU 2026.1–2026.7"></i></div></div>
       </div>
     </section>
 
     <section class="sec" id="ax">
       <div class="sec-h"><h2>AI로 일하는 방식을 바꾼 일</h2><p>팀 운영에 정착시킨 것과 직접 만든 것</p></div>
-      <div class="ax">
-        <a class="card" href="#p10d"><small>LLM 서비스 · PM</small><h3>돌봄 결정 지원 AI 서비스</h3><p>보호자 조사, LLM이 확인된 할 일 카드 안에서만 고르는 프로토타입, 통합 스펙 초안. 진행 중</p></a>
-        <a class="card" href="#p10e"><small>업무 자동화</small><h3>제안서·강의안 초안 자동화</h3><p>문의 메일에서 Slack 댓글 지시, Claude 초안, 피드백까지 이어지는 구조를 구현. 현재도 사용 중</p></a>
-        <a class="card" href="#p09"><small>팀 도구</small><h3>팀 ChatGPT 도입, GPTs 3종 정착</h3><p>SQL·카피·리포트 GPTs 구축. A/B 테스트에서 유의한 차이를 보인 문구를 카피 GPT 작성 예시로 축적</p></a>
-        <a class="card" href="#p08"><small>모델 결과를 캠페인에</small><h3>감정 점수 기반 고객 케어, GPT 생성 메일</h3><p>데이터팀의 NLP 감정 점수로 후기 고객을 4그룹으로 나눠 케어, GPT로 만든 해외 여행 코스 메일</p></a>
-        <a class="card" href="#p10b"><small>에이전트 설계 · TPM</small><h3>창고 WMS 에이전트 10개 설계</h3><p>항공 부품 창고 WMS의 에이전트 역할·프롬프트·사람 개입 지점 설계, 화면 구현과 시연까지 개발 전반 관여</p></a>
-        <a class="card" href="#p10a"><small>직접 개발</small><h3>Claude Code로 앱·서버 개발</h3><p>UsTwo 리액션 로직·정원·리캡, FastAPI 서버, React Native 앱을 직접 만들고 배포</p></a>
-      </div>
-      <pre class="code"><span class="c"># WMS 팀 저장소 — Claude Code 컨텍스트 설계 (AI PM 담당)</span>
-wms-platform/
-├── <span class="k">CLAUDE.md</span>               language rule · behavioral guidelines · capstone scope · agent routing
-├── claude-contexts/
-│   ├── architecture.md      AWS service map, bounded contexts, event bus (single source of truth)
-│   ├── agent-pattern.md     per-domain Bedrock agent contract
-│   ├── agentic-ai.md        multi-agent orchestrator + HITL escalation rules
-│   ├── event-contract.md    locked event / trace contract
-│   ├── domains/             receiving.md · tq.md · binning.md · dispatch.md
-│   └── plans/               multi-step implementation plans
-└── .claude/                 agents · memory · skills
-
-<span class="c"># CLAUDE.md › Behavioral Guidelines (팀 전체 AI 에이전트에 적용)</span>
-1. Think Before Coding   — state assumptions, surface tradeoffs, ask when unclear
-2. Simplicity First      — minimum code that solves the problem
-3. Surgical Changes      — touch only what you must
-4. Goal-Driven Execution — define success criteria, loop until verified</pre>
+      <ol class="ax">
+        <li><a href="#p10d"><small>LLM 서비스, PM</small><b>돌봄 결정 지원 AI 서비스</b><span>보호자 조사, LLM이 확인된 할 일 카드 안에서만 고르는 프로토타입, 통합 스펙 초안. 진행 중</span></a></li>
+        <li><a href="#p10e"><small>업무 자동화</small><b>제안서·강의안 초안 자동화</b><span>문의 메일에서 Slack 댓글 지시, Claude 초안, 피드백까지 이어지는 구조를 구현. 현재도 사용 중</span></a></li>
+        <li><a href="#p09"><small>팀 도구</small><b>팀 ChatGPT 도입, GPTs 3종 정착</b><span>SQL·카피·리포트 GPTs 구축. A/B 테스트에서 유의한 차이를 보인 문구를 카피 GPT 작성 예시로 축적</span></a></li>
+        <li><a href="#p08"><small>모델 결과를 캠페인에</small><b>감정 점수 기반 고객 케어, GPT 생성 메일</b><span>데이터팀의 NLP 감정 점수로 후기 고객을 4그룹으로 나눠 케어, GPT로 만든 해외 여행 코스 메일</span></a></li>
+        <li><a href="#p10b"><small>에이전트 설계, TPM</small><b>창고 WMS 에이전트 10개 설계</b><span>항공 부품 창고 WMS의 에이전트 역할·프롬프트·사람 개입 지점 설계, 화면 구현과 시연까지 개발 전반 관여</span></a></li>
+        <li><a href="#p10a"><small>직접 개발</small><b>Claude Code로 앱·서버 개발</b><span>UsTwo 리액션 로직·정원·리캡, FastAPI 서버, React Native 앱을 직접 만들고 배포</span></a></li>
+      </ol>
     </section>
 
     <section class="sec" id="aiproj">
-      <div class="sec-h"><h2>AI · 데이터 프로젝트</h2><p>KAIST MBA·카네기멜론 교육 과정과 개인 프로젝트</p></div>
+      <div class="sec-h"><h2>AI·데이터 프로젝트</h2><p>KAIST MBA·카네기멜론 교육 과정과 개인 프로젝트</p></div>
       <div class="aiproj">
 
         <article id="p10d">
           <figure class="vis">
             <ol class="story">
               <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><rect x="28" y="3" width="32" height="58" rx="7" class="f-bg k-ink"/><rect x="40" y="7" width="8" height="2" rx="1" class="f-line"/><rect x="33" y="16" width="22" height="9" rx="4.5" class="f-line"/><rect x="33" y="29" width="22" height="9" rx="4.5" class="f-ac"/><rect x="33" y="42" width="22" height="9" rx="4.5" class="f-line"/><path d="M39 33.5l3 3 6-6" class="k-on"/></svg><div><b>상황을 고릅니다</b><span>보호자가 휴대폰으로 링크를 열고 질문 8개에 보기를 골라 답함. 질문을 직접 쓰지 않아도 됨</span></div></li>
-              <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><rect x="6" y="8" width="46" height="22" rx="9" class="f-ac"/><path d="M14 30l-2 8 10-8z" class="f-ac"/><text x="29" y="24.5" text-anchor="middle" class="t-on">?</text><rect x="36" y="38" width="46" height="20" rx="9" class="f-bg k-ink"/><rect x="43" y="45" width="20" height="6" rx="3" class="f-soft"/><rect x="66" y="45" width="10" height="6" rx="3" class="f-line"/><path d="M66 8l1.8 4.7 4.7 1.8-4.7 1.8L66 21l-1.8-4.7-4.7-1.8 4.7-1.8z" class="f-ac"/></svg><div><b>LLM이 더 묻습니다</b><span>답에서 빠진 정보를 보충 질문으로 확인</span></div></li>
+              <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><rect x="6" y="8" width="46" height="22" rx="9" class="f-ac"/><path d="M14 30l-2 8 10-8z" class="f-ac"/><text x="29" y="24.5" text-anchor="middle" class="t-on">?</text><rect x="36" y="38" width="46" height="20" rx="9" class="f-bg k-ink"/><rect x="43" y="45" width="20" height="6" rx="3" class="f-soft"/><rect x="66" y="45" width="10" height="6" rx="3" class="f-line"/></svg><div><b>LLM이 더 묻습니다</b><span>답에서 빠진 정보를 보충 질문으로 확인</span></div></li>
               <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><rect x="6" y="6" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="17" y="6" width="9" height="14" rx="2" class="f-ac"/><rect x="28" y="6" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="39" y="6" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="50" y="6" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="61" y="6" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="72" y="6" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="6" y="24" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="17" y="24" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="28" y="24" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="39" y="24" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="50" y="24" width="9" height="14" rx="2" class="f-ac"/><rect x="61" y="24" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="72" y="24" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="6" y="42" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="17" y="42" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="28" y="42" width="9" height="14" rx="2" class="f-ac"/><rect x="39" y="42" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="50" y="42" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="61" y="42" width="9" height="14" rx="2" class="f-bg k-line"/><rect x="72" y="42" width="9" height="14" rx="2" class="f-bg k-line"/></svg><div><b>확인된 카드에서만 고릅니다</b><span>공식 자료로 확인한 할 일 카드 43장 가운데 상황에 맞는 것을 LLM이 선택. 실패하면 규칙 기반 목록으로 대체</span></div></li>
               <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><rect x="16" y="5" width="18" height="12" rx="4" class="f-ac"/><rect x="36" y="5" width="18" height="12" rx="4" class="f-line"/><rect x="56" y="5" width="18" height="12" rx="4" class="f-line"/><rect x="12" y="14" width="64" height="46" rx="6" class="f-bg k-ink"/><rect x="19" y="22" width="8" height="8" rx="2" class="f-ac"/><path d="M21 26l2 2 3-3.5" class="k-on"/><rect x="32" y="24" width="36" height="4" rx="2" class="f-line"/><rect x="19" y="34" width="8" height="8" rx="2" class="f-ac"/><path d="M21 38l2 2 3-3.5" class="k-on"/><rect x="32" y="36" width="28" height="4" rx="2" class="f-line"/><rect x="19" y="46" width="8" height="8" rx="2" class="f-bg k-line"/><rect x="32" y="48" width="32" height="4" rx="2" class="f-line"/></svg><div><b>할 일을 받습니다</b><span>이번 주, 이번 달, 미리 알아둘 것으로 나눈 할 일 5~7개. 할 일마다 연락처와 출처</span></div></li>
             </ol>
             <figcaption>본인 프로토타입 "맞춤 돌봄 할 일 목록"을 보호자가 쓰는 순서. 응급 신호가 입력되면 119 안내를 먼저 표시</figcaption>
           </figure>
           <div>
-            <h3>돌봄 결정 지원 AI 서비스 — 장기요양 가족 보호자용</h3>
-            <p class="sub">KAIST MBA 〈AI 기반 비즈니스 진화: 전략 및 실습〉 텀 프로젝트 · 4인 팀 · 2026 가을 (진행 중) · PM</p>
+            <h3>돌봄 결정 지원 AI 서비스<span class="h3s">장기요양 가족 보호자용</span></h3>
+            <p class="sub">KAIST MBA 〈AI 기반 비즈니스 진화: 전략 및 실습〉 텀 프로젝트, 4인 팀, 2026 가을(진행 중), PM</p>
             <ul class="bullets">
               <li>어르신의 상태나 가족 사정이 바뀔 때마다 돌봄 방식을 다시 정해야 하는 가족 보호자를 위한 모바일 웹</li>
               <li>근거: 보호자 설문과 후속 인터뷰. "다음 단계로 넘어갈 때를 모르겠다"는 답이 가장 많았음</li>
@@ -419,14 +370,13 @@ wms-platform/
         </article>
 
         <article id="p10f">
-          <figure class="vis">
-            <div class="ba"><span class="ba-k">추천</span><div class="chain"><i>공개 평점 데이터</i><i>정제 SQL</i><i>추천 방식 6종 비교</i><i class="hot">고객별 추천 결과</i></div></div>
-            <div class="ba"><span class="ba-k">마트</span><div class="chain"><i>추천·고객 테이블</i><i class="hot">AI 질의용 마트 3개 + 설명 층</i><i>자연어 질문</i><i>SQL 답</i></div></div>
-            <figcaption>추천 방식을 비교하고, 분석가가 아닌 사람도 그 결과를 AI에게 물어볼 수 있도록 마트를 설계 (개념도)</figcaption>
+          <figure class="vis story sum">
+            <svg viewBox="0 0 416 92" role="img" aria-label="공개 리뷰 데이터로 추천 방식 6종을 비교하고, AI 질의용 마트를 만들어 자연어 질문을 SQL로 답하게 한 흐름"><g transform="translate(8 0)"><rect x="4" y="10" width="34" height="44" rx="3" class="f-bg k-ink"/><rect x="9" y="16" width="24" height="3" rx="1.5" class="f-line"/><rect x="9" y="23" width="24" height="3" rx="1.5" class="f-line"/><rect x="9" y="30" width="24" height="3" rx="1.5" class="f-line"/><rect x="9" y="37" width="24" height="3" rx="1.5" class="f-line"/><rect x="9" y="44" width="24" height="3" rx="1.5" class="f-line"/><path d="M42 32h11" class="k-ac nofill"/><path d="M50 28l4 4-4 4" class="k-ac nofill"/><rect x="57" y="18" width="27" height="28" rx="3" class="f-bg k-ink"/><rect x="61" y="22" width="19" height="4" rx="2" class="f-ac"/><rect x="61" y="30" width="5" height="12" rx="1.5" class="f-soft"/><rect x="68" y="30" width="5" height="12" rx="1.5" class="f-soft"/><rect x="75" y="30" width="5" height="12" rx="1.5" class="f-soft"/></g><text x="52" y="84" text-anchor="middle" class="lb">공개 리뷰 데이터</text><path d="M98 32h8m-3-3 3 3-3 3" class="k-line nofill"/><g transform="translate(112 0)"><rect x="9" y="40" width="9" height="14" rx="2" class="f-line"/><rect x="21" y="34" width="9" height="20" rx="2" class="f-line"/><rect x="33" y="18" width="9" height="36" rx="2" class="f-ac"/><rect x="45" y="42" width="9" height="12" rx="2" class="f-line"/><rect x="57" y="21" width="9" height="33" rx="2" class="f-soft"/><rect x="69" y="36" width="9" height="18" rx="2" class="f-line"/><path d="M5 55h78" class="k-line nofill"/></g><text x="156" y="84" text-anchor="middle" class="lb">추천 6종 비교</text><path d="M202 32h8m-3-3 3 3-3 3" class="k-line nofill"/><g transform="translate(216 0)"><rect x="8" y="6" width="22" height="30" rx="3" class="f-bg k-ink"/><rect x="11" y="10" width="16" height="4" rx="2" class="f-ac"/><rect x="11" y="18" width="16" height="3" rx="1.5" class="f-line"/><rect x="11" y="24" width="11" height="3" rx="1.5" class="f-line"/><rect x="33" y="6" width="22" height="30" rx="3" class="f-bg k-ink"/><rect x="36" y="10" width="16" height="4" rx="2" class="f-ac"/><rect x="36" y="18" width="16" height="3" rx="1.5" class="f-line"/><rect x="36" y="24" width="11" height="3" rx="1.5" class="f-line"/><rect x="58" y="6" width="22" height="30" rx="3" class="f-bg k-ink"/><rect x="61" y="10" width="16" height="4" rx="2" class="f-ac"/><rect x="61" y="18" width="16" height="3" rx="1.5" class="f-line"/><rect x="61" y="24" width="11" height="3" rx="1.5" class="f-line"/><rect x="8" y="42" width="72" height="16" rx="3" class="f-soft"/><rect x="14" y="48" width="34" height="4" rx="2" class="f-bg"/><rect x="52" y="48" width="20" height="4" rx="2" class="f-bg"/></g><text x="260" y="84" text-anchor="middle" class="lb">AI 질의용 마트</text><path d="M306 32h8m-3-3 3 3-3 3" class="k-line nofill"/><g transform="translate(320 0)"><rect x="4" y="6" width="40" height="22" rx="9" class="f-ac"/><path d="M12 28l-2 8 10-8z" class="f-ac"/><text x="24" y="22.5" text-anchor="middle" class="t-on">?</text><rect x="44" y="30" width="40" height="28" rx="3" class="f-bg k-ink"/><rect x="48" y="34" width="32" height="4" rx="2" class="f-soft"/><rect x="48" y="42" width="20" height="3" rx="1.5" class="f-line"/><rect x="48" y="49" width="16" height="3" rx="1.5" class="f-line"/><rect x="71" y="42" width="10" height="10" rx="2" class="f-ac"/><path d="M73.5 47l2 2 3-3.5" class="k-on"/></g><text x="364" y="84" text-anchor="middle" class="lb">자연어 → SQL</text></svg>
+            <figcaption>추천 방식 비교부터 AI 질의용 마트까지 (개념도)</figcaption>
           </figure>
           <div>
             <h3>뷰티 추천 모델 비교와 AI 질의용 데이터 마트 설계</h3>
-            <p class="sub">KAIST MBA 〈데이터베이스 관리와 빅데이터 분석〉 텀 프로젝트 · 2인 팀 · 2026 가을 (12월 발표 예정) · 데이터·모델 담당</p>
+            <p class="sub">KAIST MBA 〈데이터베이스 관리와 빅데이터 분석〉 텀 프로젝트, 2인 팀, 2026 가을(12월 발표 예정), 데이터·모델 담당</p>
             <ul class="bullets">
               <li>과제: 미국에 진출한 한국 뷰티 리테일러를 가정하고, 고객별 추천 방식과 이를 운영할 데이터 구조 설계 (사례 기업은 가정, 실제 고객사 아님)</li>
               <li>데이터: 아마존 공개 리뷰 데이터(Beauty)를 상품·고객·평점 단위로 줄여 BigQuery에 적재</li>
@@ -444,7 +394,7 @@ wms-platform/
                 <tr><td>검증</td><td>CRM 담당자가 물을 법한 질문 20개를 두 조건으로 Claude에 두 번씩 묻고, 돌려받은 SQL의 결과를 정답과 비교(마트 구축과 검증은 Claude Code로 실행). 마트·설명 층을 준 경우의 정답 문항이 원본 테이블 스키마만 준 경우의 3배 이상. 원본 조건에서는 없는 코드값을 추측하거나 업무 정의를 몰라 틀림</td></tr>
                 <tr><td>검증 한계</td><td>로컬 DuckDB 재현 환경에서 실행. 마트에 정의된 용어를 묻는 문항이 있어 마트 조건에 유리. 표본은 20문항 × 2회</td></tr>
               </tbody></table></div>
-            <p class="cap">팀원 담당: 전략 캔버스, 비고객 분석, 프로토타입 화면 · 도구: BigQuery, SQL, Claude</p>
+            <p class="cap">팀원 담당: 전략 캔버스, 비고객 분석, 프로토타입 화면. 도구: BigQuery, SQL, Claude</p>
           </div>
         </article>
 
@@ -454,14 +404,14 @@ wms-platform/
               <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><rect x="16" y="14" width="56" height="38" rx="6" class="f-bg k-ink"/><path d="M17 17l27 20 27-20" class="k-ink nofill"/><circle cx="70" cy="14" r="7" class="f-ac"/><text x="70" y="17.5" text-anchor="middle" class="t-on s">1</text></svg><div><b>문의 메일이 옵니다</b><span>기업 문의가 Gmail로 도착</span></div></li>
               <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><rect x="8" y="8" width="72" height="48" rx="6" class="f-bg k-ink"/><path d="M8 14a6 6 0 0 1 6-6h10v48H14a6 6 0 0 1-6-6z" class="f-soft"/><rect x="12" y="16" width="8" height="3" rx="1.5" class="f-line"/><rect x="12" y="23" width="8" height="3" rx="1.5" class="f-ac"/><rect x="12" y="30" width="8" height="3" rx="1.5" class="f-line"/><circle cx="34" cy="24" r="4.5" class="f-ac"/><rect x="42" y="20" width="30" height="4" rx="2" class="f-line"/><rect x="42" y="27" width="22" height="4" rx="2" class="f-line"/><rect x="29" y="38" width="44" height="11" rx="4" class="f-soft"/></svg><div><b>Slack에 알림이 뜹니다</b><span>새 문의가 왔다는 알림이 Slack에 올라옴</span></div></li>
               <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><circle cx="20" cy="24" r="8" class="f-bg k-ink"/><path d="M6 54c0-9 6-15 14-15s14 6 14 15" class="f-bg k-ink"/><rect x="38" y="10" width="44" height="28" rx="9" class="f-ac"/><path d="M44 38l-6 8 14-8z" class="f-ac"/><rect x="45" y="18" width="30" height="4" rx="2" class="f-on"/><rect x="45" y="26" width="20" height="4" rx="2" class="f-on"/></svg><div><b>대표가 댓글로 지시합니다</b><span>어떤 제안서나 강의안이 필요한지 댓글로 남김</span></div></li>
-              <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><rect x="24" y="5" width="40" height="54" rx="5" class="f-bg k-ink"/><rect x="30" y="13" width="20" height="5" rx="2.5" class="f-ac"/><rect x="30" y="24" width="28" height="3.5" rx="1.75" class="f-line"/><rect x="30" y="31" width="28" height="3.5" rx="1.75" class="f-line"/><rect x="30" y="38" width="22" height="3.5" rx="1.75" class="f-line"/><rect x="30" y="45" width="26" height="3.5" rx="1.75" class="f-line"/><path d="M70 6l2.4 6.2 6.2 2.4-6.2 2.4L70 23.2l-2.4-6.2-6.2-2.4 6.2-2.4z" class="f-ac"/></svg><div><b>Claude가 초안을 씁니다</b><span>제안서·강의안 초안을 작성해 Slack에 게시</span></div></li>
+              <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><rect x="24" y="5" width="40" height="54" rx="5" class="f-bg k-ink"/><rect x="30" y="13" width="20" height="5" rx="2.5" class="f-ac"/><rect x="30" y="24" width="28" height="3.5" rx="1.75" class="f-line"/><rect x="30" y="31" width="28" height="3.5" rx="1.75" class="f-line"/><rect x="30" y="38" width="22" height="3.5" rx="1.75" class="f-line"/><rect x="30" y="45" width="26" height="3.5" rx="1.75" class="f-line"/></svg><div><b>Claude가 초안을 씁니다</b><span>제안서·강의안 초안을 작성해 Slack에 게시</span></div></li>
               <li><svg viewBox="0 0 88 64" aria-hidden="true" focusable="false"><rect x="8" y="8" width="34" height="20" rx="8" class="f-bg k-ink"/><rect x="14" y="16" width="22" height="4" rx="2" class="f-line"/><rect x="46" y="36" width="34" height="20" rx="8" class="f-ac"/><rect x="52" y="44" width="22" height="4" rx="2" class="f-on"/><path d="M48 14h14a8 8 0 0 1 8 8v8" class="k-ac nofill"/><path d="M66 26l4 5 4-5" class="k-ac nofill"/><path d="M40 50H26a8 8 0 0 1-8-8v-8" class="k-ac nofill"/><path d="M14 38l4-5 4 5" class="k-ac nofill"/></svg><div><b>댓글로 고칩니다</b><span>대표가 의견을 달면 초안을 다시 작성</span></div></li>
             </ol>
             <figcaption>문의가 들어와 초안이 나오기까지, 대표가 쓰는 순서</figcaption>
           </figure>
           <div>
-            <h3>제안 업무 자동화 — AI 교육·컨설팅 회사</h3>
-            <p class="sub">개인 프로젝트 · 2026.2~2026.5</p>
+            <h3>제안 업무 자동화<span class="h3s">AI 교육·컨설팅 회사</span></h3>
+            <p class="sub">개인 프로젝트, 2026.2～2026.5</p>
             <ul class="bullets">
               <li>문제: 기업 문의 응대와 제안서·강의안 작성이 대표 한 사람에게 몰려 병목</li>
               <li>구조: 문의 메일이 오면 Slack에 알림, 대표가 댓글로 지시하면 Claude가 제안서·강의안 초안을 작성해 Slack에 게시, 댓글 의견을 받아 다시 작성</li>
@@ -479,8 +429,8 @@ wms-platform/
             <figcaption>UsTwo 실제 화면</figcaption>
           </figure>
           <div>
-            <h3>UsTwo — 통화 감정 분석 앱</h3>
-            <p class="sub">카네기멜론 11-775 Large Scale Multimedia Analysis 팀 프로젝트 · 3인 팀 · 2026 봄 · App Engineer + 데이터셋 공동</p>
+            <h3>UsTwo<span class="h3s">통화 감정 분석 앱</span></h3>
+            <p class="sub">카네기멜론 11-775 Large Scale Multimedia Analysis 팀 프로젝트, 3인 팀, 2026 봄, App Engineer와 데이터셋 공동</p>
             <ul class="bullets">
               <li>두 사람의 통화 녹음을 음성·텍스트로 감정 분석해 캐릭터 리액션, 감정 정원, LLM 리캡 카드로 보여 주는 모바일 앱</li>
               <li>흐름: 통화 녹음 → 화자 분리·음성 인식 → 음성·텍스트 감정 분석 → 리액션·정원·리캡</li>
@@ -507,11 +457,11 @@ wms-platform/
           <figure class="shots">
             <img src="assets/wms-binning.png" alt="적치 화면: 입고 부품 대기열과 AI 적치 위치 추천, 추천 근거 3가지" width="1600" height="1220" loading="lazy">
             <img src="assets/wms-aog.png" alt="긴급(AOG) 부품 도착 알림이 뜬 적치 화면" width="1600" height="867" loading="lazy">
-            <figcaption>적치 공정 화면 · AI 적치 위치 추천과 긴급(AOG) 알림 · 팀 결과물</figcaption>
+            <figcaption>적치 공정 화면. AI 적치 위치 추천과 긴급(AOG) 알림(팀 결과물)</figcaption>
           </figure>
           <div>
-            <h3>WMS 캡스톤 — 항공 부품 창고 멀티 에이전트 시스템</h3>
-            <p class="sub">카네기멜론 DTDA 스튜디오 과정 캡스톤 · 5인 팀 · 2026 봄 (4~6월) · AI PM, 실제로는 TPM에 가까운 역할</p>
+            <h3>WMS 캡스톤<span class="h3s">항공 부품 창고 멀티 에이전트 시스템</span></h3>
+            <p class="sub">카네기멜론 DTDA 스튜디오 과정 캡스톤, 5인 팀, 2026 봄(4～6월), AI PM. 실제로는 TPM에 가까운 역할</p>
             <ul class="bullets">
               <li>항공 부품 창고의 4개 공정(입고 → 품질검사 → 적치 → 출고)을 AI 에이전트가 잇는 창고관리 시스템. 문서 대조, 적치 위치 추천, 검사 보조, 긴급 출고 우선순위를 에이전트가 처리하고 판단이 필요한 건은 담당자에게 넘김</li>
               <li>설계 규모: 4개 도메인, 에이전트 10개. 최종 시연은 입고부터 출고까지 5개 에이전트 파이프라인</li>
@@ -529,6 +479,17 @@ wms-platform/
                 <tr><td>조율</td><td>6단계 일정 관리, 팀 간 인터페이스 조정</td></tr>
               </tbody></table></div>
             <p class="cap">팀 기술 구성: AWS Bedrock AgentCore(Claude Sonnet), Lambda, EventBridge, Aurora PostgreSQL, React 프런트엔드</p>
+            <pre class="code"><span class="c"># WMS 팀 저장소의 Claude Code 컨텍스트 구조 (AI PM 담당)</span>
+wms-platform/
+├── <span class="k">CLAUDE.md</span>               language rule · behavioral guidelines · capstone scope · agent routing
+├── claude-contexts/
+│   ├── architecture.md      AWS service map, bounded contexts, event bus (single source of truth)
+│   ├── agent-pattern.md     per-domain Bedrock agent contract
+│   ├── agentic-ai.md        multi-agent orchestrator + HITL escalation rules
+│   ├── event-contract.md    locked event / trace contract
+│   ├── domains/             receiving.md · tq.md · binning.md · dispatch.md
+│   └── plans/               multi-step implementation plans
+└── .claude/                 agents · memory · skills</pre>
           </div>
         </article>
 
@@ -537,7 +498,7 @@ wms-platform/
     </section>
 
     <section class="sec" id="crm">
-      <div class="sec-h"><h2>현업 프로젝트</h2><p>야놀자 · 원티드랩 · 10건. 지표 관리, ML 결과 적용, 실험·분석, 도입, 운영 순. 제목을 누르면 펼쳐집니다</p></div>
+      <div class="sec-h"><h2>현업 프로젝트</h2><p>야놀자와 원티드랩 10건. 지표 관리, ML 결과 적용, 실험·분석, 도입, 운영 순. 제목을 누르면 펼쳐집니다</p></div>
       <div class="proj-tools"><button type="button" id="toggle-all">모두 펼치기</button></div>
       
 <details class="proj" id="pkpi">
@@ -548,7 +509,7 @@ wms-platform/
     <span class="chev" aria-hidden="true"></span>
   </summary>
   <div class="pbody">
-    <p class="pperiod">야놀자 · CRM마케팅파트 리더 · 파트·파트원 성과 관리</p>
+    <p class="pperiod">야놀자 CRM마케팅파트 리더, 파트와 파트원 성과 관리</p>
     <figure class="vis">
       <div class="kpi">
         <div class="r"><i class="hot">거래액</i><span class="op">=</span><i class="soft">구매 고객 수</i><span class="op">×</span><i class="soft">객단가</i></div>
@@ -629,7 +590,7 @@ wms-platform/
     <span class="chev" aria-hidden="true"></span>
   </summary>
   <div class="pbody">
-    <p class="pperiod">데이터팀 NLP 점수 활용 · 2024년 4월 테스트 · 설계·첫 실행 본인, 이후 운영 파트원</p>
+    <p class="pperiod">데이터팀 NLP 점수 활용, 2024년 4월 테스트. 설계와 첫 실행은 본인, 이후 운영 파트원</p>
     <figure class="vis">
   <div class="scale">
     <div class="sc neg2"><b>아주 부정</b><span>점수 가장 낮음</span></div>
@@ -710,8 +671,8 @@ wms-platform/
             <table class="spec">
               <thead><tr><th scope="col">대상</th><th scope="col">반응</th><th scope="col">미발송 대조군 대비</th><th scope="col">판단</th></tr></thead>
               <tbody>
-                <tr><td>구매 실적이 있는 활성 회원</td><td>CTR·구매 전환율 가장 높음</td><td>대조군도 활성 회원이라 오퍼 없이도 구매 → 증분 없음</td><td>오퍼 중단</td></tr>
-                <tr><td>이탈 임박·이탈 회원 (장기 미접속 포함)</td><td>—</td><td>대조군 자연 유입이 거의 없음 → 증분 확실</td><td>오퍼 집중</td></tr>
+                <tr><td>구매 실적이 있는 활성 회원</td><td>CTR·구매 전환율 가장 높음</td><td>대조군도 활성 회원이라 오퍼 없이도 구매해 증분 없음</td><td>오퍼 중단</td></tr>
+                <tr><td>이탈 임박·이탈 회원 (장기 미접속 포함)</td><td>—</td><td>대조군 자연 유입이 거의 없어 증분 확실</td><td>오퍼 집중</td></tr>
               </tbody>
             </table>
           </div>
@@ -872,7 +833,7 @@ wms-platform/
     <span class="chev" aria-hidden="true"></span>
   </summary>
   <div class="pbody">
-    <p class="pperiod">CRM마케팅파트 리더 · 2022–2025</p>
+    <p class="pperiod">CRM마케팅파트 리더, 2022–2025</p>
     <figure class="vis">
   <ol class="stages">
     <li><b>설치</b><span>인앱 + 첫 구매 쿠폰</span></li>
@@ -897,8 +858,8 @@ wms-platform/
                 <tr><td>첫 구매 유도</td><td>가입 후 정해진 시점마다</td><td>첫 구매 쿠폰(매월 변경)</td><td>구매 전환율</td></tr>
                 <tr><td>재구매</td><td>구매 이력 회원, 관심사별(국내숙박·레저 등)</td><td>관심사 기반 타겟 트리거</td><td>CTR, 구매 전환율</td></tr>
                 <tr><td>크로스셀·업셀</td><td>카테고리 조합별 대상. 예: 제주 숙박 예약 회원 → 레저, 모텔만 재구매하는 회원 → 유사 가격대 부티크 호텔, 국내숙박 → 항공·해외숙소</td><td>팀 내 분석가가 만든 크로스 카테고리 대시보드로 조합 관리. 항공·해외숙소 X-sell 트리거 5종은 본인 기획·튜닝, 실행은 파트원</td><td>항공·해외숙소 X-sell: 미발송 대조군 대비 항공 퍼널 유입 +133%~+305%, 항공 구매 전환율 +561%(인앱)</td></tr>
-                <tr><td>멤버십(골드)</td><td>구매 실적 기준으로 승급, 1년 유지 (승급 조건은 멤버십팀 설계)</td><td>6단계 캠페인 설계 → 09</td><td>구매 전환율 미노출 대조군 대비 +35%</td></tr>
-                <tr><td>이탈</td><td>당월 미접속·미구매 회원, 기간별 구간</td><td>→ 04</td><td></td></tr>
+                <tr><td>멤버십(골드)</td><td>구매 실적 기준으로 승급, 1년 유지 (승급 조건은 멤버십팀 설계)</td><td>6단계 캠페인 설계(<a href="#p09">09</a>)</td><td>구매 전환율 미노출 대조군 대비 +35%</td></tr>
+                <tr><td>이탈</td><td>당월 미접속·미구매 회원, 기간별 구간</td><td><a href="#p04">04</a> 참고</td><td></td></tr>
               </tbody>
             </table>
           </div>
@@ -924,7 +885,7 @@ wms-platform/
     <span class="chev" aria-hidden="true"></span>
   </summary>
   <div class="pbody">
-    <p class="pperiod">2024년 2월 멤버십 론칭 · 설계 본인, 캠페인 실행 파트원</p>
+    <p class="pperiod">2024년 2월 멤버십 론칭. 설계는 본인, 캠페인 실행은 파트원</p>
     <figure class="vis">
   <ol class="steps">
     <li><b>1</b><span>제도 인지</span></li><li><b>1.5</b><span>체험 유도</span></li><li><b>2</b><span>승급 유도</span></li>
@@ -1011,11 +972,11 @@ wms-platform/
     <section class="sec" id="system">
       <div class="sec-h"><h2>운영 체계</h2><p>현업에서 운영한 구조. 한 고객을 보는 데이터 축에서 AI까지</p></div>
       <ol class="flow">
-        <li><h3>고객 데이터 축</h3><p>접속(최근성) · 구매(이력·카테고리) · 관심사(탐색 상품) · 멤버십 상태 · 후기 감정 점수</p><small>Braze · DW, 한 고객 기준으로 결합</small></li>
+        <li><h3>고객 데이터 축</h3><p>접속(최근성), 구매(이력·카테고리), 관심사(탐색 상품), 멤버십 상태, 후기 감정 점수</p><small>Braze와 DW에서 한 고객 기준으로 결합</small></li>
         <li><h3>생애주기 세그먼트</h3><p>설치 → 가입 → 첫 구매 → 재구매 → 크로스셀·업셀 → 멤버십 → 이탈</p><small>당월 접속 × 당월 구매로 활성·이탈 구분</small></li>
-        <li><h3>채널</h3><p>푸시 · 인앱 · 이메일 · 카카오톡 · 문자</p><small>인당 발송 상한, 태그별 빈도 기준</small></li>
-        <li><h3>측정</h3><p>미노출·미발송 대조군 · 문구·랜딩 A/B · 증분·경제성 분석</p><small>처음 하는 캠페인은 모두 대조군 비교</small></li>
-        <li class="ai"><h3>AI</h3><p>카피 GPT(유의한 문구를 작성 예시로) · 자동 생성 콘텐츠(해외 여행 코스 메일) · SQL·리포트 GPTs</p><small>팀 공용</small></li>
+        <li><h3>채널</h3><p>푸시, 인앱, 이메일, 카카오톡, 문자</p><small>인당 발송 상한, 태그별 빈도 기준</small></li>
+        <li><h3>측정</h3><p>미노출·미발송 대조군, 문구·랜딩 A/B, 증분·경제성 분석</p><small>처음 하는 캠페인은 모두 대조군 비교</small></li>
+        <li class="ai"><h3>AI</h3><p>카피 GPT(유의한 문구를 작성 예시로), 자동 생성 콘텐츠(해외 여행 코스 메일), SQL·리포트 GPTs</p><small>팀 공용</small></li>
       </ol>
       <p class="flow-back">결과를 다음 캠페인 설계에 반영 ↺</p>
       <p class="cap">야놀자 CRM마케팅파트에서 운영한 구조</p>
@@ -1027,9 +988,9 @@ wms-platform/
         <table>
           <thead><tr><th scope="col">채널</th><th scope="col">용도</th><th scope="col">대표 사례</th></tr></thead>
           <tbody>
-            <tr><td>푸시</td><td>행동 트리거, 리마인드, 주간 추천 대량 발송</td><td><a href="#p07">랜딩 A/B</a> · <a href="#p09">문구 A/B</a></td></tr>
+            <tr><td>푸시</td><td>행동 트리거, 리마인드, 주간 추천 대량 발송</td><td><a href="#p07">랜딩 A/B</a>, <a href="#p09">문구 A/B</a></td></tr>
             <tr><td>인앱</td><td>온보딩 가입 유도, 멤버십 인지·승급, 이탈 임박 리워드 모달</td><td><a href="#p04">멤버십 6단계</a></td></tr>
-            <tr><td>이메일</td><td>개인화 추천, GPT 자동 생성 여행 코스</td><td><a href="#p02">추천 메일</a> · <a href="#p09">해외 코스</a></td></tr>
+            <tr><td>이메일</td><td>개인화 추천, GPT 자동 생성 여행 코스</td><td><a href="#p02">추천 메일</a>, <a href="#p09">해외 코스</a></td></tr>
             <tr><td>카카오톡</td><td>알림톡 추천, 제휴·대량 Paid 발송</td><td><a href="#p02">알림톡 채널 추가</a></td></tr>
             <tr><td>문자</td><td>장기 미접속 복귀 (기간이 길수록 앱 밖 채널)</td><td><a href="#p06">이탈 구간 오퍼</a></td></tr>
           </tbody>
@@ -1100,32 +1061,11 @@ wms-platform/
   all.forEach(d => d.addEventListener('toggle', sync));
   // ---- counter (optional): set COUNTER_URL to a Google Apps Script web-app URL; empty = no counting ----
   const COUNTER_URL = '';
-  const KEYS = ['seg_recruiter','seg_alumni','seg_browse','ab_A','ab_B'];
+  const KEYS = ['ab_A','ab_B'];
   let counts = null;
   const bump = key => { if (!COUNTER_URL) return; fetch(COUNTER_URL, { method: 'POST', mode: 'no-cors', body: key }).catch(() => {}); if (counts) counts[key] = (counts[key] || 0) + 1; };
   const loadCounts = () => COUNTER_URL ? fetch(COUNTER_URL + '?keys=' + KEYS.join(',')).then(r => r.json()).then(j => { counts = j.counts || j; }).catch(() => {}) : Promise.resolve();
   const once = (ns, key) => { try { const k = 'voted:' + ns; if (localStorage.getItem(k)) return false; localStorage.setItem(k, key); return true; } catch (e) { return true; } };
-
-  // ---- 1) visitor segment ----
-  const seg = document.querySelector('.seg'), segNote = seg.querySelector('.seg-note');
-  const crmSec = document.getElementById('crm'), aiSec = document.getElementById('aiproj');
-  const NOTE = {
-    recruiter: '<b>채용 담당자</b>용으로 현업 프로젝트 중 KPI 대시보드·추천 API 적용·경제성 분석 3건(01·02·04)을 펼쳐 두었습니다.',
-    alumni: '<b>동문·네트워킹</b>이시면 AI 프로젝트부터 보시면 됩니다. 이력은 위 "요약" 칸에 있습니다.',
-    browse: '<b>구경</b>이시면 "AI로 일하는 방식을 바꾼 일" 카드 여섯 장만 보셔도 됩니다.'
-  };
-  const applySeg = (key, fromUser) => {
-    seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.seg === key));
-    all.forEach(d => d.open = false);
-    if (key === 'recruiter') ['pkpi','p02','p06'].forEach(i => document.getElementById(i).open = true);
-    sync();
-    let note = NOTE[key];
-    if (counts) { const n = counts['seg_' + key] || 0; if (n > 0) note += ' 지금까지 같은 선택 ' + n.toLocaleString('ko-KR') + '명.'; }
-    segNote.innerHTML = note;
-    try { localStorage.setItem('seg', key); } catch (e) {}
-    if (fromUser && once('seg', key)) bump('seg_' + key);
-  };
-  seg.addEventListener('click', e => { const b = e.target.closest('button[data-seg]'); if (b) applySeg(b.dataset.seg, true); });
 
   // ---- 4) A/B vote ----
   const vote = document.querySelector('.vote[data-vote="ab"]');
@@ -1138,8 +1078,7 @@ wms-platform/
   vote.addEventListener('click', e => { const b = e.target.closest('button[data-choice]'); if (!b || b.disabled) return; if (once('ab', b.dataset.choice)) bump('ab_' + b.dataset.choice); showAb(b.dataset.choice); });
 
   loadCounts().then(() => {
-    let saved = null, ab = null; try { saved = localStorage.getItem('seg'); ab = localStorage.getItem('voted:ab'); } catch (e) {}
-    if (saved && NOTE[saved]) applySeg(saved, false);
+    let ab = null; try { ab = localStorage.getItem('voted:ab'); } catch (e) {}
     if (ab) showAb(ab);
   });
 
