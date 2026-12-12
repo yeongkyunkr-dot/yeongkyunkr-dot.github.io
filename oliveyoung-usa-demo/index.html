@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olive Young USA recommendation demo</title>
+<meta name="claude:search" content="A clickable concept demo of a beauty product recommender for an online store. Pick one of 25 products from a thumbnail grid, filter to K-beauty, see the top three items that shoppers who loved it also loved, add them to the bag as a routine, then flip a toggle to compare against a one-size-fits-all bestseller list. White, clean retail-app look with a bright green accent, built for a 16:9 presentation screen.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e6e6e6;--soft:#f4f4f4;--g:#50DF00;--gd:#2f8a00;--r:#FF7878;--rd:#d94646}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Pretendard,"Pretendard Variable",Inter,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:20px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.mark{font-weight:800;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+.mark b{color:var(--g)}
+header p{margin:0;color:var(--mute);font-size:14px}
+header .sp{flex:1}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;min-height:40px;white-space:nowrap;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#modeP[aria-pressed=true]{background:var(--g);color:#000}
+#modeB[aria-pressed=true]{background:var(--r);color:#000}
+.bag{font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.bag b{display:inline-block;min-width:22px;text-align:center;background:var(--ink);color:#fff;border-radius:999px;margin-left:4px;padding:0 6px;font-size:13px}
+.bag.pop{animation:pop .4s ease}
+@keyframes pop{50%{transform:scale(1.12)}}
+</style>
+<header>
+  <div class="mark">OLIVE YOUNG <b>USA</b></div>
+  <p>Pairs-well-with recommendations from real shopper ratings</p>
+  <div class="sp"></div>
+  <div class="bag" id="bag" aria-live="polite">Bag <b id="bagN">0</b></div>
+  <div class="seg" role="group" aria-label="Recommendation mode">
+    <button id="modeP" aria-pressed="true">Personalized</button>
+    <button id="modeB" aria-pressed="false">Bestsellers</button>
+  </div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:0}
+.left{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.lh{display:flex;align-items:center;gap:12px;padding:14px 24px 10px}
+.lh h2{margin:0;font-size:16px;font-weight:700;flex:1}
+.chips{display:flex;gap:6px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;min-height:36px}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips span{opacity:.6;font-weight:500;margin-left:4px}
+#grid{flex:1;overflow:auto;padding:4px 24px 20px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-content:start}
+.card{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:6px;position:relative;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#bbb}
+.card[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 0 3px rgba(80,223,0,.25)}
+.card .ph{aspect-ratio:4/3;border-radius:8px}
+.card .br{font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:15px}
+.card .t{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .kb{position:absolute;top:12px;left:12px}
+.ph{position:relative;background:#ececec;display:grid;place-items:center;overflow:hidden}
+.ph span{font-weight:800;color:#9a9a9a;font-size:clamp(14px,1.6vw,22px);letter-spacing:.02em}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .2s}
+.ph img.ok{opacity:1}
+.kb{display:inline-block;background:var(--g);color:#000;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.5}
+</style>
+
+<style>
+.right{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:clamp(12px,2.4vh,20px) 28px}
+.empty{margin:auto;text-align:center;color:var(--mute);max-width:340px}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+.det{display:grid;grid-template-columns:clamp(96px,16vh,150px) minmax(0,1fr);gap:20px;align-items:start;padding-bottom:clamp(10px,2vh,18px);border-bottom:1px solid var(--line)}
+.det .ph{width:100%;aspect-ratio:1/1;border-radius:12px}
+.det .ph span{font-size:34px}
+.det .br{font-weight:700;color:var(--mute);font-size:13px;display:flex;gap:8px;align-items:center}
+.det h3{margin:4px 0 10px;font-size:19px;line-height:1.3;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font-size:14px}
+.price{font-size:22px;font-weight:800}
+.star{font-weight:700}
+.star i{font-style:normal;color:#f5a000}
+.cnt{color:var(--mute)}
+.type{font-size:12px;background:var(--soft);border-radius:6px;padding:3px 8px;color:#444}
+.rh{display:flex;align-items:baseline;gap:10px;margin:clamp(10px,2vh,18px) 0 4px;flex-wrap:wrap}
+.rh h4{margin:0;font-size:18px;font-weight:800}
+.rh p{margin:0;color:var(--mute);font-size:14px}
+.note{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.note b{color:var(--ink)}
+.note.bad b{color:#fff;background:var(--rd);border-radius:999px;padding:1px 9px}
+.recs{display:grid;gap:clamp(6px,1.2vh,10px)}
+.rec{display:grid;grid-template-columns:44px clamp(56px,9vh,76px) minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:clamp(6px,1.2vh,10px) 14px;animation:in .3s ease both}
+.rec:nth-child(2){animation-delay:.06s}.rec:nth-child(3){animation-delay:.12s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rank{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--g);color:#000}
+.bs .rank{background:var(--r)}
+.rec .ph{width:100%;aspect-ratio:1/1;border-radius:8px}
+.rec .br{font-size:12px;font-weight:700;color:var(--mute);display:flex;gap:6px;align-items:center}
+.rec .t{font-size:14px;font-weight:600;line-height:1.3;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec .meta{font-size:13px;gap:4px 12px}
+.rec .meta .p{font-weight:700}
+.rec small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.top{display:inline-block;background:var(--ink);color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;line-height:1.5}
+.store{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#eafbe0;color:#1d5c00;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px}
+.store svg{flex:none}
+.act{display:flex;align-items:center;gap:16px;margin-top:clamp(8px,1.6vh,14px);flex-wrap:wrap}
+.add{border:0;background:var(--g);color:#000;font-weight:800;font-size:15px;border-radius:12px;padding:12px 20px;min-height:46px;display:inline-flex;gap:10px;align-items:center}
+.add span{font-weight:600;opacity:.75}
+.add[aria-pressed=true]{background:var(--ink);color:#fff}
+.qr{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.qr svg{flex:none}
+@media (max-height:800px){.det h3{-webkit-line-clamp:1;font-size:17px;margin:2px 0 6px}.rec .t{-webkit-line-clamp:1}.store{margin-top:6px}.rh{margin-top:8px}.add{min-height:42px;padding:9px 18px}}
+</style>
+<main>
+  <section class="left">
+    <div class="lh">
+      <h2>Pick a product</h2>
+      <div class="chips" role="group" aria-label="Filter">
+        <button id="fAll" aria-pressed="true">All<span id="nAll"></span></button>
+        <button id="fK" aria-pressed="false">K-beauty<span id="nK"></span></button>
+      </div>
+    </div>
+    <div id="grid"></div>
+  </section>
+  <section class="right" id="right">
+    <div class="empty"><b>Pick a product on the left</b>See what shoppers who loved it also loved.</div>
+  </section>
+</main>
+
+<style>
+footer{display:flex;align-items:center;gap:18px;padding:12px 72px 12px 28px;background:var(--ink);color:#fff}
+footer .k{font-weight:700;font-size:15px}
+footer .k em{font-style:normal;color:var(--g)}
+footer .src{font-size:11.5px;opacity:.6;flex:1;text-align:right}
+footer .cd{font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 10px;white-space:nowrap}
+@media (max-width:900px){body{overflow:auto;height:auto}main{grid-template-columns:1fr}#grid{grid-template-columns:repeat(3,minmax(0,1fr))}footer{flex-wrap:wrap}footer .src{text-align:left}header p{display:none}}
+</style>
+<footer>
+  <div class="k">Real SQL output · item-based CF · hit rate <em>9.84%</em> vs bestsellers 6.30% <em>(+56%)</em></div>
+  <div class="src">BigQuery beauty_rec: product, brand, item_similarity, popular_items; images: Amazon Reviews 2023</div>
+  <div class="cd">Concept demo</div>
+</footer>
+
+<script type="text/csv" id="csv">row_type,anchor_id,rec_rank,item_id,brand,title,price,average_rating,rating_number,product_type,is_kbeauty,similarity,n_common,image_url
+anchor,B00U2VQZDS,0,B00U2VQZDS,Neutrogena,"Neutrogena Cleansing Fragrance Free Makeup Remover Face Wipes, Cleansing Facial Towelettes for Waterproof Makeup, Alcohol-Free, Unscented, 100% Plant-Based Fibers, Twin Pack, 2 x 25 ct",10.27,4.8,90445,Cleansers,false,,,https://m.media-amazon.com/images/I/41n7Cb8jk-L.jpg
+anchor,B016NRXO06,0,B016NRXO06,COSRX,"COSRX Low pH Good Morning Gel Cleanser, 5.07 fl.oz / 150ml, Daily Mild Face Cleanser for Sensitive Skin with BHA and Tea-Tree Oil, PH Balancing, Anti Breakouts, No Parabens, No Sulfates, Korean Skincare",7.7,4.5,14483,Cleansers,true,,,https://m.media-amazon.com/images/I/31jSFIvh2TS.jpg
+anchor,B073WVCH57,0,B073WVCH57,Airspun,"Coty Airspun Loose Face Powder 2.3 Ounce Honey Beige Light Peach Tone Loose Face Powder, for Setting or Foundation, Lightweight, Long Lasting, Pack of 1",,4.5,110864,Powder,false,,,https://m.media-amazon.com/images/I/51LrnRhCi4L.jpg
+anchor,B0758LDVZ8,0,B0758LDVZ8,Elizavecca,"Elizavecca Milky Piggy Hell Pore Clean Up Mask 100ml/3.38 fl.oz. - Peel Off Mask, Charcoal Pore Strips, Pore Cleansing, Removes Dead Skin Cells, Removes Skin wastes , Pore Contraction",9.99,3.9,10805,Treatments & Masks,true,,,https://m.media-amazon.com/images/I/41OacTNK35S.jpg
+anchor,B08315LWHV,0,B08315LWHV,Etude House,ETUDE Drawing Eye Brow 0.25g #1 Dark Brown 21AD | Long-Lasting Eyebrow Pencil for Soft Textured Natural Daily Look Eyebrow Makeup | K-beauty,6.65,4.3,13127,Eyebrow Color,true,,,https://m.media-amazon.com/images/I/41x8bNanc3L.jpg
+anchor,B08D6C414R,0,B08D6C414R,Touch in Sol,"TOUCH IN SOL Redness Correcting Base Primer 1.01 fl.oz. - Pore Minimizing Green Toned Makeup Base - Tone Neutralizing before Foundation - Minimize Rosacea, Redness - No Pore Blem Primer Base",12.6,4.3,12450,Foundation Primers,true,,,https://m.media-amazon.com/images/I/31yhi6VvAeL.jpg
+anchor,B08KVK68F7,0,B08KVK68F7,CeraVe,CeraVe Moisturizing Cream | Body and Face Moisturizer for Dry Skin | Body Cream with Hyaluronic Acid and Ceramides | Hydrating Moisturizer | Fragrance Free Non-Comedogenic | 19 Ounce,17.78,4.8,117967,Creams & Moisturizers,false,,,https://m.media-amazon.com/images/I/41V5hKBXqyL.jpg
+anchor,B0956N78DT,0,B0956N78DT,DERMAL,DERMAL 16 Combo Pack A Collagen Essence Korean Face Mask - Hydrating and Soothing Facial Mask with Panthenol - Hypoallergenic Self Care Sheet Mask for All Skin Types - Natural Home Spa Treatment Masks,11.99,4.5,32029,Treatments & Masks,true,,,https://m.media-amazon.com/images/I/51jsS9SDHeL.jpg
+anchor,B09B8JL6GR,0,B09B8JL6GR,Elizavecca,Elizavecca Milky Piggy Carbonated Bubble Clay Mask 100g/3.53 oz. - Wash off Face Wash | Wash off Face Dead Skin | Blackhead Remover | Deep Cleansing Face | Minuteness Bubbles Mask Pack,9.15,4.4,18097,Treatments & Masks,true,,,https://m.media-amazon.com/images/I/41PgbKP7pYL.jpg
+anchor,B09TQJH34Q,0,B09TQJH34Q,THE FACE SHOP,"THE FACE SHOP Rice Water Bright Face Wash, Facial Cleanser for Sensitive, Normal & Oily Skin, Gentle Hydrating Daily Face Cleansing Oil (5oz) or Face Wash Set (Face Cleansing Oil & Cleansing Foam)",27.0,4.4,10773,Cleansers,true,,,https://m.media-amazon.com/images/I/41RQRWokV6L.jpg
+anchor,B0B14NYH11,0,B0B14NYH11,DERMAL,DERMAL A+B Korea Collagen Essence Full Face Facial Mask Sheet 32 Full Color SET,20.99,4.6,22158,Treatments & Masks,true,,,https://m.media-amazon.com/images/I/51g8-chR7RL.jpg
+anchor,B0BG9Q18ZZ,0,B0BG9Q18ZZ,CeraVe,"CeraVe Hydrating Facial Cleanser | Moisturizing Non-Foaming Face Wash with Hyaluronic Acid, Ceramides and Glycerin | Fragrance Free Paraben Free | 16 Fluid Ounce",14.57,4.7,103788,Cleansers,false,,,https://m.media-amazon.com/images/I/41YuSwjJUIL.jpg
+anchor,B0BHMSNGR2,0,B0BHMSNGR2,MISSHA,"MISSHA M PERFECT COVER BB CREAM #21 SPF 42 PA+++, Multi-Function, High Coverage Makeup to help infuse moisture for firmer-looking skin with reduction in appearance of fine lines 50ml-Lightweight",12.0,4.4,10910,BB Creams,true,,,https://m.media-amazon.com/images/I/31-ucp4la0L.jpg
+anchor,B0BJLPRXZ6,0,B0BJLPRXZ6,NYX PROFESSIONAL MAKEUP,"NYX PROFESSIONAL MAKEUP Butter Gloss, Non-Sticky Lip Gloss - Devil's Food Cake (Deep Plum)",4.97,4.5,95760,Lip Glosses,false,,,https://m.media-amazon.com/images/I/31vALvoVo9L.jpg
+anchor,B0BPTW75RG,0,B0BPTW75RG,Maybelline New York,"Maybelline New York Lash Sensational Sky High Washable Mascara Makeup, Volumizing, Lengthening, Defining, Curling, Multiplying, Buildable Formula, Cosmic Black, 1 Count",8.9,4.5,115818,Mascara,false,,,https://m.media-amazon.com/images/I/312LCvpcunL.jpg
+anchor,B0BQPCJBQD,0,B0BQPCJBQD,Maybelline New York,"Maybelline New York Super Stay Matte Ink Liquid Lipstick Makeup, Long Lasting High Impact Color, Up to 16H Wear, Loyalist, Light Pink Beige, 1 Count",8.98,4.3,96909,Lipstick,false,,,https://m.media-amazon.com/images/I/31KP+I1cdOL.jpg
+anchor,B0BS71PXPX,0,B0BS71PXPX,TruSkin Naturals,"TruSkin Vitamin C Serum for Face – Anti Aging Face Serum with Vitamin C, Hyaluronic Acid, Vitamin E – Brightening Serum for Dark Spots, Even Skin Tone, Eye Area, Fine Lines & Wrinkles, 1 Fl Oz",21.97,4.3,139747,Treatments & Masks,false,,,https://m.media-amazon.com/images/I/41h7wuuaMXL.jpg
+anchor,B0BT1BS4DN,0,B0BT1BS4DN,Softsoap,"Softsoap Moisturizing Liquid Hand Soap, Soothing Clean Aloe Vera - 7.5 Fl Oz (Pack of 6)",7.44,4.8,98980,Cleansers,false,,,https://m.media-amazon.com/images/I/516OXPO56VL.jpg
+anchor,B0BT357Q3L,0,B0BT357Q3L,Maybelline New York,"Maybelline Lash Sensational Washable Mascara, Lengthening and Volumizing for a Full Fan Effect, Blackest Black, 1 Count",7.49,4.5,116665,Mascara,false,,,https://m.media-amazon.com/images/I/31RBoinyjLL.jpg
+anchor,B0BVGHXZJ1,0,B0BVGHXZJ1,Essence cosmetics,essence | Lash Princess False Lash Effect Mascara | Gluten & Cruelty Free,4.99,4.3,340182,Mascara,false,,,https://m.media-amazon.com/images/I/41IP2ZEXFNL.jpg
+anchor,B0BVW6XYNZ,0,B0BVW6XYNZ,THAYERS,"THAYERS Alcohol-Free, Hydrating Coconut Water Witch Hazel Facial Toner with Aloe Vera Formula, 12 oz",10.95,4.7,103974,Toners & Astringents,false,,,https://m.media-amazon.com/images/I/41Fkh47w9cL.jpg
+anchor,B0BW3K3ZB1,0,B0BW3K3ZB1,COSRX,"COSRX Snail Mucin 92% Repair Cream 7.05 oz, Daily Face Gel Moisturizer for Dry Skin, Acne-prone, Sensitive Skin, Not Tested on Animals, No Parabens, No Sulfates, No Phthalates, Korean Skincare (Big, 7.05 OZ)",29.99,4.5,20393,Creams & Moisturizers,true,,,https://m.media-amazon.com/images/I/31DS9pKx1kL.jpg
+anchor,B0BWZC536Y,0,B0BWZC536Y,,"Maybelline New York Fit Me Matte + Poreless Liquid Oil-Free Foundation Makeup, Golden, 1 fl; oz",6.94,4.5,118930,Foundation,false,,,https://m.media-amazon.com/images/I/31bItGiHcZS.jpg
+anchor,B0C47F7BPT,0,B0C47F7BPT,Maybelline New York,"Maybelline New York Total Temptation Eyebrow Definer Pencil, Deep Brown, 1 Count",8.9,4.5,108918,Eyebrow Color,false,,,https://m.media-amazon.com/images/I/41bwPho3w8L.jpg
+anchor,B0C4K2HYLZ,0,B0C4K2HYLZ,NYX PROFESSIONAL MAKEUP,"NYX PROFESSIONAL MAKEUP Makeup Setting Spray - Plump Finish, Long-Lasting Vegan Formula",9.26,4.5,98316,Face,false,,,https://m.media-amazon.com/images/I/3183WjSdDYL.jpg
+bestseller_top10,,1,B07YT2VKTG,,"Maybelline Instant Age Rewind Eraser Dark Circles Treatment Concealer, Fair 0.2 oz (Pack of 2)",,4.6,7730,Concealers & Neutralizers,false,,,https://m.media-amazon.com/images/I/31W2bK+00TL.jpg
+bestseller_top10,,2,B0BVGHXZJ1,Essence cosmetics,essence | Lash Princess False Lash Effect Mascara | Gluten & Cruelty Free,4.99,4.3,340182,Mascara,false,,,https://m.media-amazon.com/images/I/41IP2ZEXFNL.jpg
+bestseller_top10,,3,B073WVCH57,Airspun,"Coty Airspun Loose Face Powder 2.3 Ounce Honey Beige Light Peach Tone Loose Face Powder, for Setting or Foundation, Lightweight, Long Lasting, Pack of 1",,4.5,110864,Powder,false,,,https://m.media-amazon.com/images/I/51LrnRhCi4L.jpg
+bestseller_top10,,4,B0C4K2HYLZ,NYX PROFESSIONAL MAKEUP,"NYX PROFESSIONAL MAKEUP Makeup Setting Spray - Plump Finish, Long-Lasting Vegan Formula",9.26,4.5,98316,Face,false,,,https://m.media-amazon.com/images/I/3183WjSdDYL.jpg
+bestseller_top10,,5,B0BS71PXPX,TruSkin Naturals,"TruSkin Vitamin C Serum for Face – Anti Aging Face Serum with Vitamin C, Hyaluronic Acid, Vitamin E – Brightening Serum for Dark Spots, Even Skin Tone, Eye Area, Fine Lines & Wrinkles, 1 Fl Oz",21.97,4.3,139747,Treatments & Masks,false,,,https://m.media-amazon.com/images/I/41h7wuuaMXL.jpg
+bestseller_top10,,6,B0BWZC536Y,,"Maybelline New York Fit Me Matte + Poreless Liquid Oil-Free Foundation Makeup, Golden, 1 fl; oz",6.94,4.5,118930,Foundation,false,,,https://m.media-amazon.com/images/I/31bItGiHcZS.jpg
+bestseller_top10,,7,B0BP5GSPLL,THAYERS,"Thayers Facial Toner, Witch Hazel with Aloe Vera, Rose Petal, 12 Fl Oz",10.95,4.5,21468,Toners & Astringents,false,,,https://m.media-amazon.com/images/I/41ZXcWLWGdL.jpg
+bestseller_top10,,8,B0BVW6XYNZ,THAYERS,"THAYERS Alcohol-Free, Hydrating Coconut Water Witch Hazel Facial Toner with Aloe Vera Formula, 12 oz",10.95,4.7,103974,Toners & Astringents,false,,,https://m.media-amazon.com/images/I/41Fkh47w9cL.jpg
+bestseller_top10,,9,B09GN3GC8G,,"L'Oréal Paris Makeup Voluminous Original Volume Building Mascara, Black Brown, 0.28 fl; oz.",6.35,4.5,7278,Mascara,false,,,https://m.media-amazon.com/images/I/31b5zXQsbpL.jpg
+bestseller_top10,,10,B0C5YS8CND,E.l.f.,"e.l.f. Tone Adjusting Face Primer, Makeup Primer For Neutralizing Uneven Skin Tones & Redness, Grips Makeup To Last, Vegan & Cruelty-free, Small",6.0,4.4,61490,Foundation Primers,false,,,https://m.media-amazon.com/images/I/31N1c0mvV1L.jpg
+item_based_top3,B00U2VQZDS,1,B0C239LQDT,Neutrogena,Neutrogena Makeup Remover Cleansing Towelettes 25 ct (Pack of 4),29.08,4.7,1960,Cleansers,false,0.1,16,https://m.media-amazon.com/images/I/315D4ldZ-yL.jpg
+item_based_top3,B00U2VQZDS,2,B0B5YLTX41,Neutrogena,"Neutrogena Fragrance-Free Makeup Remover Cleansing Towelette Singles, Individually-Wrapped Daily Face Wipes to Remove Dirt, Oil, Makeup & Waterproof Mascara for Travel & On-the-Go, 20 ct (Pack of 6)",41.52,4.8,48676,Makeup Cleansing Wipes,false,0.068,14,https://m.media-amazon.com/images/I/41GrKXfP5oL.jpg
+item_based_top3,B00U2VQZDS,3,B07QD749SX,,"Neutrogena Hydro Boost Cleanser Facial Wipes, 25 Count (Pack of 3)",18.99,4.6,314,Cleansers,false,0.047,7,https://m.media-amazon.com/images/I/41xY924y7GL.jpg
+item_based_top3,B016NRXO06,1,B0BTKWGTGL,DearKlairs,"[DearKlairs] Supple Preparation Facial Toner, with Hyaluronic Acid, moisturizer, without paraben and alcohol, 180ml, 6.08oz, Korean skin care, hydrating toner for face, sensitive skin toner (180ml, 6.08 Fl Oz)",20.0,4.6,4956,Toners & Astringents,true,0.147,19,https://m.media-amazon.com/images/I/41QWfNtQ5pS._AC_.jpg
+item_based_top3,B016NRXO06,2,B09GHZTGXH,Hada Labo,"Hada Labo Rohto Hadalabo Gokujun Hyaluronic Lotion Moist, 5.7 fl. oz. (170ml)",13.99,4.5,3124,Creams & Moisturizers,false,0.143,19,https://m.media-amazon.com/images/I/31FmSYKShdL.jpg
+item_based_top3,B016NRXO06,3,B01CLTKI4A,COSRX,"COSRX Oil Free Lotion with Birch Sap, Daily Acne Facial Moisturizer, 3.38 fl.oz / 100ml, Hydrating moisturizer for all skin types, Korean skincare, Paraben free",22.96,4.6,4357,Creams & Moisturizers,true,0.102,10,https://m.media-amazon.com/images/I/31E5dxc6hYL.jpg
+item_based_top3,B073WVCH57,1,B09Q3XL6S9,Physicians Formula,Physicians Formula Murumuru Butter Bronzer | Sculpting Bronzer | Bronzer Face Powder Makeup | Dermatologist Approved,11.94,4.6,37107,Bronzers,false,0.11,84,https://m.media-amazon.com/images/I/51WTc7L6v6L.jpg
+item_based_top3,B073WVCH57,2,B0C4K2HYLZ,NYX PROFESSIONAL MAKEUP,"NYX PROFESSIONAL MAKEUP Makeup Setting Spray - Plump Finish, Long-Lasting Vegan Formula",9.26,4.5,98316,Face,false,0.107,126,https://m.media-amazon.com/images/I/3183WjSdDYL.jpg
+item_based_top3,B073WVCH57,3,B07YT2VKTG,,"Maybelline Instant Age Rewind Eraser Dark Circles Treatment Concealer, Fair 0.2 oz (Pack of 2)",,4.6,7730,Concealers & Neutralizers,false,0.09,133,https://m.media-amazon.com/images/I/31W2bK+00TL.jpg
+item_based_top3,B0758LDVZ8,1,B09B8JL6GR,Elizavecca,Elizavecca Milky Piggy Carbonated Bubble Clay Mask 100g/3.53 oz. - Wash off Face Wash | Wash off Face Dead Skin | Blackhead Remover | Deep Cleansing Face | Minuteness Bubbles Mask Pack,9.15,4.4,18097,Treatments & Masks,true,0.106,18,https://m.media-amazon.com/images/I/41PgbKP7pYL.jpg
+item_based_top3,B0758LDVZ8,2,B006XAG1U4,innisfree,"Innisfree Jeju Volcanic Pore Cleansing Foam, 5.09 Ounce",,4.5,1622,Treatments & Masks,true,0.065,5,https://m.media-amazon.com/images/I/31i7XiKsTsL.jpg
+item_based_top3,B0758LDVZ8,3,B01HEV2ZW8,SKIN FOOD since 1957,SKIN FOOD Black Sugar Mask Wash Off 3.52 fl. oz.(100g) - Black Sugar Scrub - Sugar Face Scrub to Hydrate and Nourish the Skin - Exfoliating Sugar Scrub - Facial Mask Wash Off Sugar Scrub,11.0,4.6,5470,Treatments & Masks,true,0.05,5,https://m.media-amazon.com/images/I/41gLSSvUh7L.jpg
+item_based_top3,B08315LWHV,1,B00INJ7TWW,Heroine Make,HEROINE MAKE Long and Curl Mascara Super WP 01 Jet Black (1 Pack),23.99,4.2,8119,Mascara,false,0.055,9,https://m.media-amazon.com/images/I/51gmx8DWLnL.jpg
+item_based_top3,B08315LWHV,2,B0BHMQCXGS,MISSHA,"MISSHA Magic Cushion Cover Lasting #21 (2-pack) longlasting, high coverage, hydrating cushion foundation with excellent long lasting effect",23.0,4.3,10370,Foundation,true,0.053,13,https://m.media-amazon.com/images/I/31NXmsET4xL.jpg
+item_based_top3,B08315LWHV,3,B006XAG1U4,innisfree,"Innisfree Jeju Volcanic Pore Cleansing Foam, 5.09 Ounce",,4.5,1622,Treatments & Masks,true,0.051,8,https://m.media-amazon.com/images/I/31i7XiKsTsL.jpg
+item_based_top3,B08D6C414R,1,B073WVCH57,Airspun,"Coty Airspun Loose Face Powder 2.3 Ounce Honey Beige Light Peach Tone Loose Face Powder, for Setting or Foundation, Lightweight, Long Lasting, Pack of 1",,4.5,110864,Powder,false,0.033,12,https://m.media-amazon.com/images/I/51LrnRhCi4L.jpg
+item_based_top3,B08D6C414R,2,B09V26RGC7,Etude House,"ETUDE HOUSE Sunprise Mild Airy Finish Sun Milk SPF50+ / PA++++ | Sebum-free, Non-Sticky, Long Lasting Protection, 100% Mineral Based Sunscreen | Kbeauty",12.0,4.4,10560,Sunscreens,true,0.032,6,https://m.media-amazon.com/images/I/31ZShWfaAcL.jpg
+item_based_top3,B08D6C414R,3,B07GYZ9SDT,Lamora,Best Pro Eyeshadow Palette Makeup - Matte Shimmer 16 Colors - Highly Pigmented - Professional Nudes Warm Natural Bronze Neutral Smoky Cosmetic Eye Shadows,12.95,4.4,27718,Eyeshadow,false,0.032,8,https://m.media-amazon.com/images/I/510nu0FaxJL.jpg
+item_based_top3,B08KVK68F7,1,B0BZX4QM2X,Pre de Provence,"Pre de Provence Artisanal Soap Bar, Natural French Skincare, Enriched with Organic Shea Butter, Quad Milled for Rich, Smooth & Moisturizing Lather, Mint Leaf, 5.3 Ounce",6.99,4.5,11507,Cleansers,false,0.039,6,https://m.media-amazon.com/images/I/41R--3SxSnL.jpg
+item_based_top3,B08KVK68F7,2,B0BG9Q18ZZ,CeraVe,"CeraVe Hydrating Facial Cleanser | Moisturizing Non-Foaming Face Wash with Hyaluronic Acid, Ceramides and Glycerin | Fragrance Free Paraben Free | 16 Fluid Ounce",14.57,4.7,103788,Cleansers,false,0.038,6,https://m.media-amazon.com/images/I/41YuSwjJUIL.jpg
+item_based_top3,B08KVK68F7,3,B0B4C56R68,CeraVe,"CeraVe Foaming Facial Cleanser | Daily Face Wash for Oily Skin with Hyaluronic Acid, Ceramides, and Niacinamide| Fragrance Free Paraben Free | 16 Fluid Ounce",14.89,4.7,74812,Cleansers,false,0.035,5,https://m.media-amazon.com/images/I/31j+VyDf+zL.jpg
+item_based_top3,B0956N78DT,1,B0B14PG1PK,DERMAL,DERMAL 16 Combo Pack B Collagen Essence Korean Face Mask - Hydrating and Soothing Facial Mask with Panthenol - Hypoallergenic Self Care Sheet Mask for All Skin Types - Natural Home Spa Treatment Masks,11.99,4.6,6763,Treatments & Masks,true,0.172,47,https://m.media-amazon.com/images/I/51CPLH2WV5L.jpg
+item_based_top3,B0956N78DT,2,B0B14NYH11,DERMAL,DERMAL A+B Korea Collagen Essence Full Face Facial Mask Sheet 32 Full Color SET,20.99,4.6,22158,Treatments & Masks,true,0.086,20,https://m.media-amazon.com/images/I/51g8-chR7RL.jpg
+item_based_top3,B0956N78DT,3,B01HEV2ZW8,SKIN FOOD since 1957,SKIN FOOD Black Sugar Mask Wash Off 3.52 fl. oz.(100g) - Black Sugar Scrub - Sugar Face Scrub to Hydrate and Nourish the Skin - Exfoliating Sugar Scrub - Facial Mask Wash Off Sugar Scrub,11.0,4.6,5470,Treatments & Masks,true,0.081,22,https://m.media-amazon.com/images/I/41gLSSvUh7L.jpg
+item_based_top3,B09B8JL6GR,1,B0758LDVZ8,Elizavecca,"Elizavecca Milky Piggy Hell Pore Clean Up Mask 100ml/3.38 fl.oz. - Peel Off Mask, Charcoal Pore Strips, Pore Cleansing, Removes Dead Skin Cells, Removes Skin wastes , Pore Contraction",9.99,3.9,10805,Treatments & Masks,true,0.106,18,https://m.media-amazon.com/images/I/41OacTNK35S.jpg
+item_based_top3,B09B8JL6GR,2,B0956N78DT,DERMAL,DERMAL 16 Combo Pack A Collagen Essence Korean Face Mask - Hydrating and Soothing Facial Mask with Panthenol - Hypoallergenic Self Care Sheet Mask for All Skin Types - Natural Home Spa Treatment Masks,11.99,4.5,32029,Treatments & Masks,true,0.07,27,https://m.media-amazon.com/images/I/51jsS9SDHeL.jpg
+item_based_top3,B09B8JL6GR,3,B00AFMB0WA,MIZON,"MIZON Snail Line, Snail Repair Intensive Ampoule, Wrinkle Care, Skin Nutrition (30ml 1.01 fl oz)",,4.5,5013,Treatments & Masks,true,0.059,7,https://m.media-amazon.com/images/I/31y5Vo3DPkS.jpg
+item_based_top3,B09TQJH34Q,1,B01HEV2ZW8,SKIN FOOD since 1957,SKIN FOOD Black Sugar Mask Wash Off 3.52 fl. oz.(100g) - Black Sugar Scrub - Sugar Face Scrub to Hydrate and Nourish the Skin - Exfoliating Sugar Scrub - Facial Mask Wash Off Sugar Scrub,11.0,4.6,5470,Treatments & Masks,true,0.097,18,https://m.media-amazon.com/images/I/41gLSSvUh7L.jpg
+item_based_top3,B09TQJH34Q,2,B07JZHFSPW,THE FACE SHOP,"THE FACE SHOP Rice Water Bright Set - Cleanser 150ml + Light Cleansing Oil 150ml + Foam 100ml , 3 Count (Pack of 1)",28.0,4.5,3457,Sets & Kits,true,0.092,20,https://m.media-amazon.com/images/I/41o87shcVSL.jpg
+item_based_top3,B09TQJH34Q,3,B0B3GLVJ22,MIZON,"MIZON Snail Repair Cream, Face Moisturizer with Snail Mucin Extract, All in One Snail Repair Cream, Recovery Cream, Korean Skincare, Wrinkle & Blemish Care (2.53 Fl Oz Pack of 2)",35.2,4.3,7066,Creams & Moisturizers,true,0.087,20,https://m.media-amazon.com/images/I/41kLHV+LgqL.jpg
+item_based_top3,B0B14NYH11,1,B07G6ZGX2N,DERMAL,DERMAL 12 Pack Combo New Value Set Collagen Essence Mask Sheet | Sodium Hyaluronate & Hydrolyzed Collagen Nature Made Fresh Mask | Best Korean Skin Care Mask | Paraben-Free,9.99,4.6,7501,Treatments & Masks,true,0.111,9,https://m.media-amazon.com/images/I/51SYFhBat2L.jpg
+item_based_top3,B0B14NYH11,2,B0956N78DT,DERMAL,DERMAL 16 Combo Pack A Collagen Essence Korean Face Mask - Hydrating and Soothing Facial Mask with Panthenol - Hypoallergenic Self Care Sheet Mask for All Skin Types - Natural Home Spa Treatment Masks,11.99,4.5,32029,Treatments & Masks,true,0.086,20,https://m.media-amazon.com/images/I/51jsS9SDHeL.jpg
+item_based_top3,B0B14NYH11,3,B072K1LNNY,,"SeoulCeuticals Korean Skin Care Beauty - 20% Vitamin C Hyaluronic Acid Serum + CE Ferulic Acid Provides Potent Anti Aging, Anti Wrinkle 1oz",20.0,4.3,19591,Treatments & Masks,false,0.055,8,https://m.media-amazon.com/images/I/51LFe0HTUnL.jpg
+item_based_top3,B0BG9Q18ZZ,1,B079SX37P4,CeraVe,Cerave Moisturizing Lotion Daily 12 Ounce Pump (355ml) (2 Pack),,4.7,2388,Moisturizers,false,0.102,50,https://m.media-amazon.com/images/I/41fAaGGB-wL.jpg
+item_based_top3,B0BG9Q18ZZ,2,B0BHS5YWJJ,CeraVe,"CeraVe SA Cleanser | Salicylic Acid Cleanser with Hyaluronic Acid, Niacinamide & Ceramides| BHA Exfoliant for Face | Fragrance Free Non-Comedogenic | 8 Ounce",,4.7,57650,Cleansers,false,0.074,24,https://m.media-amazon.com/images/I/31LVb8KvKwL.jpg
+item_based_top3,B0BG9Q18ZZ,3,B0CGMHHVGS,,CeraVe Moisturizing Lotion SPF 30| Sunscreen and Face Moisturizer with Hyaluronic Acid & Ceramides | Oil Free | 1.7 Ounce,13.98,4.7,12421,Sunscreens,false,0.06,11,https://m.media-amazon.com/images/I/41VbSeYRBYL.jpg
+item_based_top3,B0BHMSNGR2,1,B0BNPHJ9GM,MISSHA,"MISSHA M PERFECT COVER BB CREAM #23 SPF 42 PA+++ 50ml-Lightweight, Multi-Function, High Coverage Makeup to help infuse moisture for firmer-looking skin with reduction in appearance of fine lines",12.95,4.4,5476,BB Creams,true,0.114,16,https://m.media-amazon.com/images/I/41i1kQUa7NL.jpg
+item_based_top3,B0BHMSNGR2,2,B0BHMQCXGS,MISSHA,"MISSHA Magic Cushion Cover Lasting #21 (2-pack) longlasting, high coverage, hydrating cushion foundation with excellent long lasting effect",23.0,4.3,10370,Foundation,true,0.107,19,https://m.media-amazon.com/images/I/31NXmsET4xL.jpg
+item_based_top3,B0BHMSNGR2,3,B09Y915DBD,THE SAEM,"THE SAEM Cover Perfection Tip Concealer, Liquid Multi-Use Concealer, Full Coverage Makeup for Acne Dark Spots Dark Circles Hyperpigmentation and Blemishes, 0.2 fl.oz. (#1.25 Light Beige)",6.99,4.2,2844,Concealers & Neutralizers,true,0.056,6,https://m.media-amazon.com/images/I/4199sR5+AGL.jpg
+item_based_top3,B0BJLPRXZ6,1,B092JNYM9V,NYX PROFESSIONAL MAKEUP,"NYX PROFESSIONAL MAKEUP Soft Matte Lip Cream, Lightweight Liquid Lipstick - Cabo (Light Nude With Pink Undertone)",14.99,4.3,39329,Lipstick,false,0.084,51,https://m.media-amazon.com/images/I/41ALK-Ed69S.jpg
+item_based_top3,B0BJLPRXZ6,2,B0C5YB89FH,REVLON,"Lip Gloss by Revlon, Super Lustrous The Gloss, Non-Sticky, High Shine Finish, 246 Blissed Out, 0.13 Oz",7.34,4.5,15615,Lip Glosses,false,0.072,26,https://m.media-amazon.com/images/I/41119D5VTrL.jpg
+item_based_top3,B0BJLPRXZ6,3,B0BJLK7QHZ,NYX PROFESSIONAL MAKEUP,"NYX PROFESSIONAL MAKEUP Slim Lip Pencil, Long-Lasting Creamy Lip Liner - Ever",4.96,4.4,35446,Lip Liners,false,0.068,34,https://m.media-amazon.com/images/I/41pRTDiD0ZL.jpg
+item_based_top3,B0BPTW75RG,1,B09ZJHB3YJ,MAYBELLINE,"Maybelline Hyper Easy Liquid Pen No-Skip Waterproof Eyeliner, Satin Finish, Pitch Brown",7.98,4.4,59544,Eyeliner,false,0.077,23,https://m.media-amazon.com/images/I/317u9fw5-zL.jpg
+item_based_top3,B0BPTW75RG,2,B0C2JJKGGB,Maybelline New York,"Maybelline Lifter Gloss, Hydrating Lip Gloss with Hyaluronic Acid, High Shine for Plumper Looking Lips, Sand, Rose Neutral, 0.18 Ounce",,4.4,1855,Lip Glosses,false,0.067,17,https://m.media-amazon.com/images/I/41oPb9G5FqS.jpg
+item_based_top3,B0BPTW75RG,3,B0BVGHXZJ1,Essence cosmetics,essence | Lash Princess False Lash Effect Mascara | Gluten & Cruelty Free,4.99,4.3,340182,Mascara,false,0.059,41,https://m.media-amazon.com/images/I/41IP2ZEXFNL.jpg
+item_based_top3,B0BQPCJBQD,1,B06XDZZHDZ,MAYBELLINE,"Maybelline New York SuperStay Eraser Lip Color Remover, 0.1 oz.",12.98,4.6,3126,Lipstick,false,0.093,19,https://m.media-amazon.com/images/I/319pOulQqKL.jpg
+item_based_top3,B0BQPCJBQD,2,B088QMTKZY,Maybelline New York,"Maybelline New York Super Stay 24, 2-Step Liquid Lipstick Makeup, Long Lasting Highly Pigmented Color with Moisturizing Balm, Eternal Cherry, Cherry Red, 1 Count",8.5,4.5,27945,Lipstick,false,0.088,48,https://m.media-amazon.com/images/I/31PVgTtGrxL.jpg
+item_based_top3,B0BQPCJBQD,3,B0BQD3XCFL,Maybelline New York,"Maybelline New York Super Stay Ink Crayon Lipstick Makeup, Precision Tip Matte Lip Crayon with Built-in Sharpener, Longwear Up To 8Hrs, Own Your Empire, Blue Red, 1 Count",8.98,4.5,27087,Lipstick,false,0.071,33,https://m.media-amazon.com/images/I/31Z8eZs07XL.jpg
+item_based_top3,B0BS71PXPX,1,B0C4HXM3PK,TruSkin Naturals,"TruSkin Hyaluronic Acid Serum for Face with Vitamin C, Vitamin E and Green Tea, Plant-Powered Anti-Aging Facial Skin Care, Best for Firming, Hydrating, Moisturizing, Plumping Fine Lines, 1 fl oz",15.99,4.4,8386,Treatments & Masks,false,0.256,123,https://m.media-amazon.com/images/I/417SX7xbzhS.jpg
+item_based_top3,B0BS71PXPX,2,B09TPXZ9MB,TruSkin Naturals,"TruSkin Vitamin C Face Moisturizer, a Brightening Anti Aging Wrinkle Cream for Face, Formulated with Vitamin B5, Vitamin E, Jojoba Oil, Organic Aloe Vera and Green Tea for Natural Skin Health, 50 ml",19.99,4.3,14756,Creams & Moisturizers,false,0.247,146,https://m.media-amazon.com/images/I/41QigPktd9S.jpg
+item_based_top3,B0BS71PXPX,3,B09TNHPXDG,TruSkin Naturals,"TruSkin Retinol Serum for Wrinkles & Fine Lines with Organic Green Tea & Jojoba Oil, 2 fl oz",35.99,4.4,5386,Treatments & Masks,false,0.201,64,https://m.media-amazon.com/images/I/41gUFXnWkKS.jpg
+item_based_top3,B0BT1BS4DN,1,B00006IAU4,Softsoap,"Softsoap Moisturizing Liquid Soap, 1-Gallon Bottle",22.78,4.7,2649,Cleansers,false,0.067,7,https://m.media-amazon.com/images/I/41GTo35Tu7L.jpg
+item_based_top3,B0BT1BS4DN,2,B000JK3M7O,Dial,"Dial Antibacterial Deodorant Bar Soap, Advanced Clean, Gold, 4 Oz, 3 Bars",,4.7,28211,Cleansers,false,0.059,8,https://m.media-amazon.com/images/I/51rYXwT3R7L.jpg
+item_based_top3,B0BT1BS4DN,3,B0716CKCL4,Softsoap,"Softsoap Antibacterial Liquid Hand Soap, White Tea & Berry Scent Hand Soap, 11.25 Ounce, 6 Pack",14.94,4.8,3377,Cleansers,false,0.059,6,https://m.media-amazon.com/images/I/51I7K3HsnrL.jpg
+item_based_top3,B0BT357Q3L,1,B07YT2VKTG,,"Maybelline Instant Age Rewind Eraser Dark Circles Treatment Concealer, Fair 0.2 oz (Pack of 2)",,4.6,7730,Concealers & Neutralizers,false,0.054,66,https://m.media-amazon.com/images/I/31W2bK+00TL.jpg
+item_based_top3,B0BT357Q3L,2,B0BTB1VH9Q,,"Maybelline New York Super Stay Full Coverage Liquid Foundation Active Wear Makeup, Up to 30Hr Wear, Transfer, Sweat & Water Resistant, Matte Finish, Coconut, 1 Count",10.98,4.3,25804,Foundation,false,0.049,18,https://m.media-amazon.com/images/I/31W9qFoGf9L.jpg
+item_based_top3,B0BT357Q3L,3,B09ZJHB3YJ,MAYBELLINE,"Maybelline Hyper Easy Liquid Pen No-Skip Waterproof Eyeliner, Satin Finish, Pitch Brown",7.98,4.4,59544,Eyeliner,false,0.047,19,https://m.media-amazon.com/images/I/317u9fw5-zL.jpg
+item_based_top3,B0BVGHXZJ1,1,B08BTGZ59P,Essence cosmetics,essence | Volume Booster Lash Primer Mascara | Infused with Mango Butter and Acai Oil for Nurtured Lashes | Conditioning Mascara Primer | White | Vegan | Paraben & Cruelty Free (Pack of 3),14.9,4.4,362,Mascara,false,0.139,58,https://m.media-amazon.com/images/I/31zH3rMmpsL.jpg
+item_based_top3,B0BVGHXZJ1,2,B06WW9SJ5M,Essence cosmetics,essence | Lash Princess Sculpted Volume Mascara | Paraben Free | Cruelty Free - Black (1-count),4.99,4.4,27333,Mascara,false,0.121,44,https://m.media-amazon.com/images/I/31t55QaDUgL.jpg
+item_based_top3,B0BVGHXZJ1,3,B073WVCH57,Airspun,"Coty Airspun Loose Face Powder 2.3 Ounce Honey Beige Light Peach Tone Loose Face Powder, for Setting or Foundation, Lightweight, Long Lasting, Pack of 1",,4.5,110864,Powder,false,0.074,95,https://m.media-amazon.com/images/I/51LrnRhCi4L.jpg
+item_based_top3,B0BVW6XYNZ,1,B0BP5GSPLL,THAYERS,"Thayers Facial Toner, Witch Hazel with Aloe Vera, Rose Petal, 12 Fl Oz",10.95,4.5,21468,Toners & Astringents,false,0.104,101,https://m.media-amazon.com/images/I/41ZXcWLWGdL.jpg
+item_based_top3,B0BVW6XYNZ,2,B001E0R22Y,THAYERS,Thayers Rose Petal Witch Hazel with Aloe Vera - 12 oz.(2 pack),21.8,4.7,6420,Toners & Astringents,false,0.091,30,https://m.media-amazon.com/images/I/41thO5Dt3LL.jpg
+item_based_top3,B0BVW6XYNZ,3,B0C5WPD2RN,Mario Badescu,"Mario Badescu Facial Spray with Aloe, Herbs and Rose Water for All Skin Types, Face Mist that Hydrates, Rejuvenates & Clarifies",7.0,4.5,60672,Creams & Moisturizers,false,0.052,41,https://m.media-amazon.com/images/I/31WdAeiccEL.jpg
+item_based_top3,B0BW3K3ZB1,1,B010FOFSH0,DearKlairs,"DearKlairs Freshly Juiced Vitamin Drop, 5% Hypoallergenic pure vitamin C serum, 1.18oz | ascorbic acid vitamin c serum, antioxidant serum for face, korean skincare",22.0,4.5,9406,Treatments & Masks,true,0.079,5,https://m.media-amazon.com/images/I/31I9YKKNS1S.jpg
+item_based_top3,B0BW3K3ZB1,2,B016NRXO06,COSRX,"COSRX Low pH Good Morning Gel Cleanser, 5.07 fl.oz / 150ml, Daily Mild Face Cleanser for Sensitive Skin with BHA and Tea-Tree Oil, PH Balancing, Anti Breakouts, No Parabens, No Sulfates, Korean Skincare",7.7,4.5,14483,Cleansers,true,0.072,10,https://m.media-amazon.com/images/I/31jSFIvh2TS.jpg
+item_based_top3,B0BW3K3ZB1,3,B0BKQHRB82,菊正宗,Kikumasamune Moisturizing Body Skin Lotion Toner for Women from Japan 16.9 Oz (High Moist),13.99,4.4,7557,Moisturizers,false,0.065,7,https://m.media-amazon.com/images/I/31N-5omuD2L._AC_.jpg
+item_based_top3,B0BWZC536Y,1,B0BPPFSDZM,Maybelline New York,"Maybelline New York Fit Me Matte + Poreless Pressed Face Powder Makeup & Setting Powder, Pure Beige, 1 Count",6.94,4.6,63227,Powder,false,0.2,182,https://m.media-amazon.com/images/I/41u0Xs60ZSL.jpg
+item_based_top3,B0BWZC536Y,2,B0BT9XCWLK,,"Maybelline New York Fit Me Liquid Concealer Makeup, Natural Coverage, Lightweight, Conceals, Covers Oil-Free, Cocoa, 1 Count",,4.4,68525,Concealers & Neutralizers,false,0.15,130,https://m.media-amazon.com/images/I/31vznHQozYL.jpg
+item_based_top3,B0BWZC536Y,3,B06XJ5XSL1,,"Maybelline New York Fit Me Loose Setting Powder, Face Powder Makeup & Finishing Powder, Light Medium, 1 Count",6.99,4.5,41462,Powder,false,0.12,74,https://m.media-amazon.com/images/I/41kn+d+nUQL.jpg
+item_based_top3,B0C47F7BPT,1,B07YT2VKTG,,"Maybelline Instant Age Rewind Eraser Dark Circles Treatment Concealer, Fair 0.2 oz (Pack of 2)",,4.6,7730,Concealers & Neutralizers,false,0.066,89,https://m.media-amazon.com/images/I/31W2bK+00TL.jpg
+item_based_top3,B0C47F7BPT,2,B0BVGHXZJ1,Essence cosmetics,essence | Lash Princess False Lash Effect Mascara | Gluten & Cruelty Free,4.99,4.3,340182,Mascara,false,0.056,63,https://m.media-amazon.com/images/I/41IP2ZEXFNL.jpg
+item_based_top3,B0C47F7BPT,3,B0BQPCJBQD,Maybelline New York,"Maybelline New York Super Stay Matte Ink Liquid Lipstick Makeup, Long Lasting High Impact Color, Up to 16H Wear, Loyalist, Light Pink Beige, 1 Count",8.98,4.3,96909,Lipstick,false,0.054,41,https://m.media-amazon.com/images/I/31KP+I1cdOL.jpg
+item_based_top3,B0C4K2HYLZ,1,B073WVCH57,Airspun,"Coty Airspun Loose Face Powder 2.3 Ounce Honey Beige Light Peach Tone Loose Face Powder, for Setting or Foundation, Lightweight, Long Lasting, Pack of 1",,4.5,110864,Powder,false,0.107,126,https://m.media-amazon.com/images/I/51LrnRhCi4L.jpg
+item_based_top3,B0C4K2HYLZ,2,B0C5YS8CND,E.l.f.,"e.l.f. Tone Adjusting Face Primer, Makeup Primer For Neutralizing Uneven Skin Tones & Redness, Grips Makeup To Last, Vegan & Cruelty-free, Small",6.0,4.4,61490,Foundation Primers,false,0.1,119,https://m.media-amazon.com/images/I/31N1c0mvV1L.jpg
+item_based_top3,B0C4K2HYLZ,3,B0CBNPG2FS,MAYBELLINE,"Maybelline New York Baby Skin Instant Pore Eraser Primer Makeup, Clear, 1 Count",6.74,4.4,63666,Foundation Primers,false,0.086,98,https://m.media-amazon.com/images/I/31XqsA2fwOL.jpg</script>
+<script>
+{
+const parse=s=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c=='"'){if(s[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}const h=rows.shift();return rows.filter(r=>r.length==h.length).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])))};
+const D=parse(document.getElementById('csv').textContent.trim());
+const A=D.filter(r=>r.row_type=='anchor');
+const R=D.filter(r=>r.row_type=='item_based_top3');
+const B=D.filter(r=>r.row_type=='bestseller_top10').sort((a,b)=>a.rec_rank-b.rec_rank);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const isK=r=>r.is_kbeauty=='true';
+const ini=r=>{const w=(r.brand||r.title).replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()};
+const ph=r=>`<div class="ph"><span>${esc(ini(r))}</span>${r.image_url?`<img alt="" src="${esc(r.image_url)}" referrerpolicy="no-referrer">`:''}</div>`;
+const price=r=>r.price?'$'+Number(r.price).toFixed(2):'Price n/a';
+const num=n=>Number(n).toLocaleString('en-US');
+const kb='<span class="kb">K-beauty</span>';
+let mode='p',filt='all',sel=null;const bag=new Set();
+const pin='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const qr='<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#111" stroke-width="2"><rect x="2" y="2" width="8" height="8"/><rect x="16" y="2" width="8" height="8"/><rect x="2" y="16" width="8" height="8"/></g><g fill="#111"><rect x="5" y="5" width="2" height="2"/><rect x="19" y="5" width="2" height="2"/><rect x="5" y="19" width="2" height="2"/><rect x="15" y="15" width="3" height="3"/><rect x="20" y="17" width="3" height="3"/><rect x="16" y="21" width="3" height="3"/><rect x="21" y="22" width="3" height="2"/></g></svg>';
+
+document.getElementById('nAll').textContent=A.length;
+document.getElementById('nK').textContent=A.filter(isK).length;
+
+const grid=document.getElementById('grid'),right=document.getElementById('right');
+function drawGrid(){
+  grid.innerHTML=A.filter(r=>filt=='all'||isK(r)).map(r=>`<button class="card" data-id="${esc(r.item_id)}" aria-pressed="${r.item_id==sel}">${ph(r)}${isK(r)?kb:''}<div class="br">${esc(r.brand)}</div><div class="t">${esc(r.title)}</div></button>`).join('');
+}
+function recRow(r,isB){
+  const foot=isB?'<small>Top seller · same list for every shopper</small>':`<small>Rated together by ${num(r.n_common)} shoppers</small>`;
+  return `<div class="rec"><div class="rank">#${esc(r.rec_rank)}</div>${ph(r)}<div><div class="br">${!isB&&r.rec_rank=='1'?'<span class="top">Top pick</span>':''}${esc(r.brand)}${isK(r)?kb:''}</div><div class="t">${esc(r.title)}</div><div class="meta"><span class="p">${price(r)}</span><span class="star"><i>★</i> ${esc(r.average_rating)}</span><span class="cnt">${num(r.rating_number)} ratings</span></div>${foot}</div></div>`;
+}
+function drawRight(){
+  const a=A.find(r=>r.item_id==sel);
+  let h='';
+  if(a){
+    h+=`<div class="det">${ph(a)}<div><div class="br">${esc(a.brand)}${isK(a)?kb:''}</div><h3>${esc(a.title)}</h3><div class="meta"><span class="price">${price(a)}</span><span class="star"><i>★</i> ${esc(a.average_rating)}</span><span class="cnt">${num(a.rating_number)} ratings</span><span class="type">${esc(a.product_type)}</span></div><div class="store">${pin}Test it today at Pasadena store</div></div></div>`;
+  }
+  if(mode=='p'){
+    if(!a){right.innerHTML='<div class="empty"><b>Pick a product on the left</b>See what shoppers who loved it also loved.</div>';return}
+    const recs=R.filter(r=>r.anchor_id==sel).sort((x,y)=>x.rec_rank-y.rec_rank).slice(0,3);
+    const k=recs.filter(isK).length;
+    h+=`<div class="rh"><h4>Pairs well with</h4><p>Loved by shoppers who also loved this</p></div><p class="note">Changes with every product you pick · <b>${k} of ${recs.length}</b> picks are K-beauty</p><div class="recs">${recs.map(r=>recRow(r,false)).join('')}</div>`;
+    const ids=recs.map(r=>r.item_id),inBag=ids.every(i=>bag.has(i));
+    const ps=recs.map(r=>r.price).filter(Boolean),tot=ps.length==recs.length?' · $'+ps.reduce((t,p)=>t+Number(p),0).toFixed(2):'';
+    h+=`<div class="act"><button class="add" id="addR" aria-pressed="${inBag}">${inBag?'&#10003; Routine added to bag':'Add routine to bag'}<span>${recs.length} items${tot}</span></button><div class="qr">${qr}Same picks when you scan in store</div></div>`;
+  }else{
+    const top=B.slice(0,3),k10=B.filter(isK).length;
+    h+=`<div class="rh"><h4>Bestsellers</h4><p>The same Top 3 for every shopper</p></div><p class="note bad">Ignores what you picked · K-beauty in bestseller Top ${B.length}: <b>${k10}</b></p><div class="recs bs">${top.map(r=>recRow(r,true)).join('')}</div>`;
+  }
+  right.innerHTML=h;
+}
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;sel=c.dataset.id;drawGrid();setMode('p')});
+function setFilt(f){filt=f;document.getElementById('fAll').setAttribute('aria-pressed',f=='all');document.getElementById('fK').setAttribute('aria-pressed',f=='k');drawGrid()}
+function setMode(m){mode=m;document.getElementById('modeP').setAttribute('aria-pressed',m=='p');document.getElementById('modeB').setAttribute('aria-pressed',m=='b');drawRight()}
+right.addEventListener('click',e=>{if(!e.target.closest('#addR'))return;const recs=R.filter(r=>r.anchor_id==sel);const all=recs.every(r=>bag.has(r.item_id));recs.forEach(r=>all?bag.delete(r.item_id):bag.add(r.item_id));const b=document.getElementById('bag');document.getElementById('bagN').textContent=bag.size;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');drawRight()});
+document.getElementById('fAll').onclick=()=>setFilt('all');
+document.getElementById('fK').onclick=()=>setFilt('k');
+document.getElementById('modeP').onclick=()=>setMode('p');
+document.getElementById('modeB').onclick=()=>setMode('b');
+document.addEventListener('load',e=>{if(e.target.tagName=='IMG')e.target.classList.add('ok')},true);
+document.addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.remove()},true);
+drawGrid();drawRight();
+}
+</script>
+</body>
+</html>
